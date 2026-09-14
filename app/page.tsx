@@ -452,7 +452,7 @@ export default function HomePage() {
               </p>
               <div>
                 <h3 className="text-3xl font-light tracking-[-0.04em] sm:text-5xl">
-                  Led by Chris Combrinck<span className="text-[#316bff]">.</span>
+                  Led by Chris<span className="text-[#316bff]">.</span>
                 </h3>
                 <p className="mt-6 max-w-3xl text-base leading-8 text-black/58 sm:text-lg">
                   StoryLabDigital combines more than 25 years of experience
