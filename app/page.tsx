@@ -13,7 +13,7 @@ import Testimonials from "./components/Testimonials";
 export const metadata: Metadata = {
   title: "Ideas Worth Remembering",
   description:
-    "StoryLabDigital is an independent creative studio creating memorable work through film, animation and AI-assisted production.",
+    "StoryLabDigital is the specialist creative studio of 40 Plus Consulting, creating memorable work through film, animation and AI-assisted production.",
   alternates: {
     canonical: "/",
   },
@@ -113,7 +113,9 @@ export default function HomePage() {
               </h1>
 
               <p className="sld-body-large mt-9 max-w-xl text-black/58">
-                We help people, businesses, brands and agencies turn ideas into stories that people remember. Work that earns attention instead of asking for it.
+                We help businesses, brands and agencies turn complex ideas into
+                stories people understand and remember. Work that earns
+                attention instead of asking for it.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-3">
@@ -131,6 +133,18 @@ export default function HomePage() {
                   Read Field Notes
                 </Link>
               </div>
+
+              <p className="mt-7 text-sm leading-6 text-black/45">
+                The specialist creative studio of{" "}
+                <a
+                  href="https://www.40plus.co.za"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-black/70 underline decoration-[#316bff]/55 underline-offset-4 transition-colors hover:text-[#316bff]"
+                >
+                  40 Plus Consulting ↗
+                </a>
+              </p>
             </div>
 
             <aside className="border-t border-black/10 pt-6 lg:border-l lg:border-t-0 lg:pb-3 lg:pl-10 lg:pt-0">
@@ -431,6 +445,23 @@ export default function HomePage() {
             />
 
             <ClientLogoGrid className="mt-16" />
+
+            <div className="mt-16 grid gap-8 border-t border-black/15 pt-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+              <p className="sld-label text-[#316bff]">
+                The person behind the work
+              </p>
+              <div>
+                <h3 className="text-3xl font-light tracking-[-0.04em] sm:text-5xl">
+                  Led by Chris Combrinck<span className="text-[#316bff]">.</span>
+                </h3>
+                <p className="mt-6 max-w-3xl text-base leading-8 text-black/58 sm:text-lg">
+                  StoryLabDigital combines more than 25 years of experience
+                  across business, technology, operations and digital delivery
+                  with hands-on creative production. Clients work directly with
+                  the person shaping the idea and steering the delivery.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -470,8 +501,8 @@ export default function HomePage() {
                   We build the thing.
                 </h2>
                 <p className="mt-7 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
-                  From R99 — images, video, voice-over and avatars, no retainer
-                  required.
+                  On-demand images, short video, voice-over and avatars, no
+                  retainer required.
                 </p>
               </div>
 
