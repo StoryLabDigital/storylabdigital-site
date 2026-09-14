@@ -25,17 +25,17 @@ export default function Testimonials({
         <figure
           key={`${testimonial.name}-${testimonial.company}`}
           className={[
-            "flex min-h-full flex-col justify-between p-8 sm:p-10 lg:p-12",
+            "flex min-h-full flex-col justify-between p-7 sm:p-8 lg:p-10",
             isDark ? "bg-[#0b0f17] text-white" : "bg-[#f7f7f5] text-[#0b0f17]",
           ].join(" ")}
         >
-          <blockquote className="sld-heading-three max-w-2xl">
+          <blockquote className="max-w-2xl text-xl font-normal leading-8 tracking-[-0.02em] sm:text-2xl sm:leading-9">
             “{testimonial.quote}”
           </blockquote>
 
           <figcaption
             className={[
-              "mt-12 border-t pt-5 text-sm",
+              "mt-10 border-t pt-5 text-sm",
               isDark
                 ? "border-white/15 text-white/50"
                 : "border-black/15 text-black/50",
