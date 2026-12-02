@@ -422,13 +422,13 @@ export default function HomePage() {
               aria-label="Explore StoryLabDigital Kids and Little Wild Explorers"
               className="group overflow-hidden border border-black/10 bg-white shadow-[0_18px_60px_rgba(54,46,20,0.12)]"
             >
-              <div className="relative aspect-[1.5] overflow-hidden">
+              <div className="relative aspect-square overflow-hidden bg-[#fff5dc]">
                 <Image
                   src="/kids/jungle-activities.webp"
                   alt="StoryLabDigital Kids animal activity pages, with colouring and tracing activities"
                   fill
                   sizes="(max-width: 1024px) 100vw, 52vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                  className="object-contain"
                 />
               </div>
             </Link>
