@@ -38,8 +38,8 @@ const books = [
   {
     title: "Africa",
     detail: "Explore African wildlife with animal facts, tracks and challenges.",
-    image: "/kids/africa-activity-book.webp",
-    alt: "Little Wild Explorers Africa book cover and sample activity pages",
+    image: "/kids/africa-cover.webp",
+    alt: "Little Wild Explorers Africa activity book cover",
   },
 ] as const;
 
@@ -236,6 +236,7 @@ export default function KidsPage() {
                 target="_blank"
                 rel="noreferrer"
                 className="sld-button inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#e7f2dd]"
+                style={{ color: "#286747" }}
               >
                 Visit the Etsy shop
               </a>
@@ -245,6 +246,7 @@ export default function KidsPage() {
                 rel="noreferrer"
                 aria-label="Follow StoryLabDigital Kids on Instagram"
                 className="sld-button inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#e7f2dd]"
+                style={{ color: "#286747" }}
               >
                 Follow on Instagram
               </a>
