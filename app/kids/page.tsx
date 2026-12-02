@@ -88,14 +88,14 @@ export default function KidsPage() {
             </div>
 
             <div className="relative overflow-hidden border border-black/10 bg-white p-2 shadow-[0_22px_70px_rgba(66,54,25,0.14)] sm:p-3">
-              <div className="relative aspect-[1.5] overflow-hidden">
+              <div className="relative aspect-[3/1] overflow-hidden bg-[#fff8e9]">
                 <Image
                   src="/kids/safari-adventures.webp"
                   alt="StoryLabDigital Kids Little Wild Explorers animals with printable activity pages"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <p className="px-4 py-3 text-center font-mono text-xs uppercase tracking-[0.16em] text-black/50 sm:py-4">
@@ -129,13 +129,13 @@ export default function KidsPage() {
               className="group mt-10 block overflow-hidden border border-black/10 bg-[#fff8e9] transition-shadow hover:shadow-[0_20px_60px_rgba(30,49,31,0.12)]"
             >
               <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="relative aspect-[1.25] overflow-hidden bg-[#f4ecd8] sm:aspect-[1.4]">
+                <div className="relative aspect-[1.25] overflow-hidden bg-[#f4ecd8]">
                   <Image
                     src="/kids/starter-collection.webp"
                     alt="Little Wild Explorers Starter Collection: On the Farm, Into the Wild and Africa; 81 pages and 60 activities"
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                   />
                 </div>
                 <div className="flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
@@ -190,7 +190,7 @@ export default function KidsPage() {
                   rel="noreferrer"
                   className="group flex h-full flex-col border border-black/10 bg-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(30,49,31,0.10)]"
                 >
-                  <div className="relative grid aspect-[1.1] place-items-center overflow-hidden bg-[#fff8e9] p-4 sm:p-6">
+                  <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-[#fff8e9] p-4 sm:p-6">
                     <Image
                       src={book.image}
                       alt={book.alt}
@@ -243,7 +243,8 @@ export default function KidsPage() {
                 href={siteConfig.kids.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="sld-button inline-flex items-center justify-center border border-white/70 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                aria-label="Follow StoryLabDigital Kids on Instagram"
+                className="sld-button inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#e7f2dd]"
               >
                 Follow on Instagram
               </a>
