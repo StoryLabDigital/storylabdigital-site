@@ -18,6 +18,11 @@ export const siteConfig = {
       "https://www.linkedin.com/in/chris-combrinck-9060891b8",
   },
 
+  kids: {
+    etsy: "https://www.etsy.com/shop/StoryLabDigitalKids",
+    instagram: "https://www.instagram.com/storylabdigital_kids/",
+  },
+
   assets: {
     icon: "/icon.png",
     openGraph: "/og-image.jpg",
@@ -33,6 +38,10 @@ export const primaryNavigation = [
   {
     label: "Work",
     href: "/work",
+  },
+  {
+    label: "Kids",
+    href: "/kids",
   },
   {
     label: "Field Notes",

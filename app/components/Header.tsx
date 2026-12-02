@@ -16,6 +16,10 @@ const navigation = [
     href: "/work",
   },
   {
+    label: "Kids",
+    href: "/kids",
+  },
+  {
     label: "Field Notes",
     href: "/field-notes",
   },

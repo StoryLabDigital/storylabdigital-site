@@ -53,6 +53,13 @@ export default function Footer({
           </Link>
 
           <Link
+            href="/kids"
+            className="transition-colors"
+          >
+            StoryLabDigital Kids
+          </Link>
+
+          <Link
             href="/field-notes"
             className="transition-colors"
           >
