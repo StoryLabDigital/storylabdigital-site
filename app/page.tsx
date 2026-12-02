@@ -395,6 +395,46 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="border-y border-black/10 bg-[#fff5dc] py-16 sm:py-20 lg:py-24">
+          <div className="sld-container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="sld-label text-[#316bff]">A little more adventure</p>
+              <h2 className="mt-6 max-w-2xl text-4xl font-light leading-[1.02] tracking-[-0.055em] sm:text-6xl">
+                Big adventures for little minds
+                <span className="text-[#316bff]">.</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-8 text-black/60 sm:text-lg">
+                Meet StoryLabDigital Kids: printable animal activity books
+                made for curious young explorers and the grown-ups who join
+                them. Colour, trace, discover and play with Little Wild
+                Explorers.
+              </p>
+              <Link
+                href="/kids"
+                className="sld-button sld-button-primary mt-8 w-fit"
+              >
+                Explore StoryLabDigital Kids
+              </Link>
+            </div>
+
+            <Link
+              href="/kids"
+              aria-label="Explore StoryLabDigital Kids and Little Wild Explorers"
+              className="group overflow-hidden border border-black/10 bg-white shadow-[0_18px_60px_rgba(54,46,20,0.12)]"
+            >
+              <div className="relative aspect-[1.5] overflow-hidden">
+                <Image
+                  src="/kids/jungle-activities.webp"
+                  alt="StoryLabDigital Kids animal activity pages, with colouring and tracing activities"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 52vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                />
+              </div>
+            </Link>
+          </div>
+        </section>
+
         <section className="sld-section bg-[#0b0f17] text-white">
           <div className="sld-container">
             <SectionHeading
