@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import SiteShell from "../components/site/SiteShell";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Quill's Notebook",
   description: "Ideas, observations and creative experiments collected by Quill at StoryLabDigital.",
   alternates: { canonical: "/field-notes" },
+  ...share({ title: "Quill's Notebook | StoryLabDigital", description: "Field Notes from the StoryLabDigital archive, collected by Quill, Employee #1.", path: "/field-notes" }),
 };
 
 export default function FieldNotesPage() {

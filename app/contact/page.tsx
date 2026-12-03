@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import StartProject from "../components/home/StartProject";
@@ -7,17 +8,9 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Start a conversation with StoryLabDigital about film, animation, AI-assisted production, learning or digital storytelling.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact | StoryLabDigital",
-    description:
-      "Bring the problem, the half formed thought or the idea worth building.",
-    url: "/contact",
-  },
+  description: "Start a conversation with StoryLabDigital about a brand film, animated learning, a digital academy or a Lab request.",
+  alternates: { canonical: "/contact" },
+  ...share({ title: "Contact | StoryLabDigital", description: "Bring the problem, the half-formed thought or the idea worth building. Send a brief or ask for a meet and greet.", path: "/contact" }),
 };
 
 type ContactPageProps = {

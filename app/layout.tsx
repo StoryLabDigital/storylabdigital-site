@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+
+import { shareImage } from "@/data/share";
 import "./globals.css";
 
 const siteUrl = "https://www.storylabdigital.co.za";
@@ -7,12 +9,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "StoryLabDigital | Ideas Worth Remembering",
+    default: "StoryLabDigital | Animated films and learning people remember",
     template: "%s | StoryLabDigital",
   },
 
   description:
-    "StoryLabDigital is an independent creative studio creating ideas worth remembering through film, animation, AI-assisted production and digital experiences.",
+    "StoryLabDigital is a Cape Town creative studio making brand films, animated learning series, explainers and digital academies, with Quill, Employee #1.",
 
   applicationName: "StoryLabDigital",
 
@@ -37,7 +39,10 @@ export const metadata: Metadata = {
     "AI video production",
     "corporate video production",
     "digital experiences",
-    "Ideas Worth Remembering",
+    "animated learning",
+    "explainer videos",
+    "digital academies",
+    "Quill",
   ],
 
   alternates: {
@@ -64,25 +69,16 @@ export const metadata: Metadata = {
     locale: "en_ZA",
     url: siteUrl,
     siteName: "StoryLabDigital",
-    title: "StoryLabDigital | Ideas Worth Remembering",
-    description:
-      "Independent Creative Studio. Different. On Purpose.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "StoryLabDigital — Ideas Worth Remembering",
-      },
-    ],
+    title: "StoryLabDigital | Animated films and learning people remember",
+    description: "Brand films, explainers and digital academies, made in Cape Town.",
+    images: [shareImage],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "StoryLabDigital | Ideas Worth Remembering",
-    description:
-      "Independent Creative Studio. Different. On Purpose.",
-    images: ["/og-image.jpg"],
+    title: "StoryLabDigital | Animated films and learning people remember",
+    description: "Brand films, explainers and digital academies, made in Cape Town.",
+    images: [shareImage.url],
   },
 
   robots: {

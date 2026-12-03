@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import LabRequestForm from "@/app/components/LabRequestForm";
@@ -7,24 +8,9 @@ import SiteShell from "../components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: "The Lab",
-  description:
-    "The SLD Lab is StoryLabDigital’s on-demand creative desk for AI imagery, short videos, voice overs, avatars, social content and unusual creative requests.",
-  alternates: {
-    canonical: "/the-lab",
-  },
-  openGraph: {
-    title: "The Lab | StoryLabDigital",
-    description: "Bring the idea. StoryLabDigital will work out how to build it.",
-    url: "/the-lab",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The SLD Lab by StoryLabDigital" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Lab | StoryLabDigital",
-    description: "Bring the idea. StoryLabDigital will work out how to build it.",
-    images: ["/og-image.jpg"],
-  },
+  description: "The SLD Lab is StoryLabDigital\u2019s on-demand creative desk for AI imagery, short videos, voice-overs, avatars, social content and unusual creative requests.",
+  alternates: { canonical: "/the-lab" },
+  ...share({ title: "The Lab | StoryLabDigital", description: "You bring the idea. We build the thing. Images, short videos, voice-overs and avatars, quoted per request.", path: "/the-lab" }),
 };
 
 const principles = ["No monthly subscription", "No tokens to buy", "No software to learn", "A clear estimate before production begins"];

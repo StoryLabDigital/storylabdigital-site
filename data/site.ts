@@ -25,7 +25,7 @@ export const siteConfig = {
 
   assets: {
     icon: "/icon.png",
-    openGraph: "/og-image.jpg",
+    openGraph: "/og/storylabdigital-share.jpg",
     fieldNotesPdf:
       "/field-notes/StoryLabDigital_FieldNotes_Issue001_Interactive.pdf",
     fieldNotesCover: "/posters/whatif.jpeg",

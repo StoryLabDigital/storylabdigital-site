@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { saveSquadShareImage, share } from "@/data/share";
 import Link from "next/link";
 
 import SaveSquadEpisodeGallery from "../../components/SaveSquadEpisodeGallery";
@@ -11,32 +12,9 @@ import {
 
 export const metadata: Metadata = {
   title: "Save Squad | Alexforbes Case Study",
-  description:
-    "How StoryLabDigital adapted Alexforbes financial-literacy stories into a complete ten-episode animated learning series.",
-  alternates: {
-    canonical: "/work/save-squad",
-  },
-  openGraph: {
-    title: "Save Squad | StoryLabDigital",
-    description:
-      "Ten animated stories created for Alexforbes to make financial lessons engaging, accessible and memorable.",
-    url: "/work/save-squad",
-    images: [
-      {
-        url: "/save-squad/hero.webp",
-        width: 1800,
-        height: 1013,
-        alt: "Save Squad animated financial-literacy series for Alexforbes",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Save Squad | StoryLabDigital",
-    description:
-      "Ten animated stories created for Alexforbes to make financial lessons engaging, accessible and memorable.",
-    images: ["/save-squad/hero.webp"],
-  },
+  description: "How StoryLabDigital adapted Alexforbes financial-literacy stories into a complete ten-episode animated learning series.",
+  alternates: { canonical: "/work/save-squad" },
+  ...share({ title: "Save Squad | StoryLabDigital", description: "Ten animated stories for Alexforbes that make financial lessons easier to understand and harder to forget.", path: "/work/save-squad", image: saveSquadShareImage, type: "article" }),
 };
 
 const deliverables = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import { testimonials } from "@/data/site";
@@ -9,14 +10,9 @@ import SiteShell from "../../components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: "Studio projects",
-  description:
-    "Brand films, animated learning series, explainers and AI-assisted production from StoryLabDigital, a Cape Town creative studio.",
+  description: "Brand films, animated learning series, explainers and AI-assisted production from StoryLabDigital, a Cape Town creative studio.",
   alternates: { canonical: "/services/studio-projects" },
-  openGraph: {
-    title: "Studio projects | StoryLabDigital",
-    description: "Brand films, learning series and explainers, made with you.",
-    url: "/services/studio-projects",
-  },
+  ...share({ title: "Studio projects | StoryLabDigital", description: "Brand films, learning series and explainers that make complex ideas stick, made with you.", path: "/services/studio-projects" }),
 };
 
 const formats = [
