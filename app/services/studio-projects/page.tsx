@@ -130,6 +130,9 @@ export default function StudioProjectsPage() {
               <p>We make it with you, then hand over files ready for where they need to work.</p>
             </li>
           </ol>
+          <p className="aftercare">
+            <strong>After the project.</strong> Chris can stay on your team to look after what we made, from small updates to future upgrades.
+          </p>
         </div>
       </section>
 
@@ -168,7 +171,7 @@ export default function StudioProjectsPage() {
         </div>
       </section>
 
-      <section className="section band" aria-label="What a client said">
+      <section className="section--quote band" aria-label="What a client said">
         <div className="container">
           <figure className="statement">
             <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>

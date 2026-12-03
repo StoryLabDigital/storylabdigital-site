@@ -51,12 +51,50 @@ export default function DigitalAcademiesPage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="kinds-title">
+        <div className="container">
+          <div className="head">
+            <h2 id="kinds-title">Two kinds of academy</h2>
+            <div className="head__side">
+              <p className="lead">One teaches an industry. The other teaches your own people. We build both.</p>
+              <p className="scribble">Pick one. Or both, I won&apos;t judge.</p>
+            </div>
+          </div>
+          <div className="kinds">
+            <article className="sheet crop">
+              <p className="kinds__tag">For an industry</p>
+              <h3>An academy you offer to others</h3>
+              <p>Your expertise as a learning brand that members, clients or a whole sector sign up to, like ICTS Academy for the retirement fund industry.</p>
+              <h4>What it delivers</h4>
+              <ul>
+                <li>A home for your courses, under your own name</li>
+                <li>Courses people can book, start and finish online</li>
+                <li>A training calendar, newsletter and free resources that keep learners coming back</li>
+                <li>A new way to share what you know, and to grow from it</li>
+              </ul>
+            </article>
+            <article className="sheet crop">
+              <p className="kinds__tag">For your team</p>
+              <h3>An academy for your own people</h3>
+              <p>Training for staff in one place: onboarding, compliance, products and processes, taught the same way to everyone.</p>
+              <h4>What it delivers</h4>
+              <ul>
+                <li>The same onboarding for every new hire, wherever they start</li>
+                <li>Compliance and product training people can do at their own pace</li>
+                <li>A clear view of who has finished what</li>
+                <li>Less time repeating the same session, more time running the business</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="who-title">
         <div className="container">
           <div className="head">
-            <h2 id="who-title">Built for people who teach</h2>
+            <h2 id="who-title">What every academy includes</h2>
             <div className="head__side">
-              <p className="lead">Companies with staff or members to train, and training providers ready to take their courses online.</p>
+              <p className="lead">Whichever kind you need, it&apos;s built around your material and your brand.</p>
             </div>
           </div>
           <ul className="menu">
@@ -73,8 +111,8 @@ export default function DigitalAcademiesPage() {
               <p>Animated explainers and series that make the hard parts easier to understand and harder to forget.</p>
             </li>
             <li>
-              <h3>Run for you, if you like</h3>
-              <p>New learners, newsletters and calendar updates handled, so your team can keep teaching.</p>
+              <h3>Looked after, after launch</h3>
+              <p>Chris can stay on to run the academy: new learners, newsletters, calendar updates and future upgrades.</p>
             </li>
           </ul>
         </div>
