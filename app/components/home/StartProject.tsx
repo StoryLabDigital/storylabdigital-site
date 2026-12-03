@@ -22,7 +22,7 @@ const statusText: Record<Status, string> = {
   error: "That didn't go through. Try again in a minute, or email hello@storylabdigital.co.za.",
 };
 
-export default function StartProject() {
+export default function StartProject({ initialProject = "Studio project" }: { initialProject?: string }) {
   const [mode, setMode] = useState<Mode>("brief");
   const [status, setStatus] = useState<Status>("idle");
 
@@ -99,7 +99,7 @@ export default function StartProject() {
           </div>
           <div className="field">
             <label htmlFor="b-type">What are we making?</label>
-            <select id="b-type" name="project" defaultValue="Studio project">
+            <select id="b-type" name="project" defaultValue={initialProject}>
               <option>Studio project</option>
               <option>Digital Academy</option>
               <option>The Lab</option>

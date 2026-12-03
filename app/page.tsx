@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, Fraunces } from "next/font/google";
 import Link from "next/link";
 
 import { clients, siteConfig, testimonials } from "@/data/site";
@@ -7,11 +6,8 @@ import { clients, siteConfig, testimonials } from "@/data/site";
 import { QuillNote, ReelVideo } from "./components/home/HeroReel";
 import StartProject from "./components/home/StartProject";
 import WorkIndex from "./components/home/WorkIndex";
-import "./home.css";
+import SiteShell from "./components/site/SiteShell";
 
-const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces", display: "swap" });
-const body = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bricolage", display: "swap" });
-const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Animated films and learning people remember",
@@ -36,33 +32,8 @@ const films = [
 
 export default function HomePage() {
   return (
-    <div className={`hm ${display.variable} ${body.variable} ${hand.variable}`}>
-      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      <header className="nav">
-        <nav className="nav__pill" aria-label="Main">
-          <Link href="/" className="brand" aria-label="StoryLabDigital home">
-            <span className="brand__quill">
-              <img src="/quill/quill-coffee.webp" alt="" width={800} height={1200} />
-            </span>
-            <span>
-              <span className="wordmark">StoryLabDigital</span>
-              <span className="brand__tag">Quill&apos;s at his desk</span>
-            </span>
-          </Link>
-          <ul className="nav__links">
-            <li><a href="#services">Services</a></li>
-            <li><Link href="/work">Work</Link></li>
-            <li><Link href="/kids">Kids</Link></li>
-            <li><Link href="/field-notes">Quill&apos;s Notebook</Link></li>
-            <li><Link href="/the-lab">The Lab</Link></li>
-          </ul>
-          <a href="#start" className="btn btn--note">
-            Start a project
-          </a>
-        </nav>
-      </header>
+    <SiteShell current="home">
 
-      <main id="main-content">
         <section className="hero" aria-labelledby="hero-title">
           <ReelVideo />
           <div className="hero__scrim" aria-hidden="true" />
@@ -98,7 +69,7 @@ export default function HomePage() {
                   <p>Brand films, animated learning series and explainers that make complex ideas easy to follow.</p>
                   <p className="offer__proof">Save Squad for Alexforbes, Reforms in the Roar for Motswedi, Clickbait Chaos for Datagr8.</p>
                 </div>
-                <Link href="/work" className="link offer__go">See the films</Link>
+                <Link href="/services/studio-projects" className="link offer__go">More on studio projects</Link>
               </li>
               <li className="offer" data-reveal style={{ ["--i" as string]: 1 }}>
                 <h3>Digital Academies</h3>
@@ -108,7 +79,7 @@ export default function HomePage() {
                     Built for <a href="https://www.ictsacademy.co.za" className="link" rel="noopener">ICTS Academy</a>.
                   </p>
                 </div>
-                <a href="#start" className="link offer__go">Plan an academy</a>
+                <Link href="/services/digital-academies" className="link offer__go">How an academy works</Link>
               </li>
               <li className="offer" data-reveal style={{ ["--i" as string]: 2 }}>
                 <h3>The Lab</h3>
@@ -116,7 +87,7 @@ export default function HomePage() {
                   <p>Quick AI-assisted content on request: images, short videos, voice-over and avatar videos.</p>
                   <p className="offer__proof">Send the idea, get a clear estimate, approve it, receive the work.</p>
                 </div>
-                <Link href="/the-lab" className="link offer__go">Send an idea</Link>
+                <Link href="/the-lab" className="link offer__go">Step into The Lab</Link>
               </li>
             </ul>
           </div>
@@ -290,39 +261,8 @@ export default function HomePage() {
             <StartProject />
           </div>
         </section>
-      </main>
 
-      <footer className="mast">
-        <div className="container">
-          <p className="mast__sign">That&apos;s a wrap. See you in the next frame.</p>
-          <div className="mast__stage">
-            <p className="mast__word">StoryLabDigital</p>
-            <img className="mast__quill" src="/quill/quill-field-notes.webp" alt="Quill, notebook in hand, signing off" width={1024} height={1536} loading="lazy" />
-          </div>
-          <div className="mast__grid">
-            <ul className="mast__links">
-              <li><Link href="/work">Work</Link></li>
-              <li><Link href="/the-lab">The Lab</Link></li>
-              <li><Link href="/kids">Kids</Link></li>
-              <li><Link href="/field-notes">Quill&apos;s Notebook</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-              <li><a href={siteConfig.kids.instagram} rel="noopener">Kids on Instagram</a></li>
-            </ul>
-            <p className="mast__legal">
-              The specialist creative studio of{" "}
-              <a href="https://www.40plus.co.za" className="link" rel="noopener">40 Plus Consulting</a>.
-              {" "}&copy; {new Date().getFullYear()} StoryLabDigital, Cape Town.
-            </p>
-          </div>
-        </div>
-      </footer>
 
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});})();",
-        }}
-      />
-    </div>
+    </SiteShell>
   );
 }
