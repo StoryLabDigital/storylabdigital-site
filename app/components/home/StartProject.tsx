@@ -100,10 +100,12 @@ export default function StartProject({ initialProject = "Studio project" }: { in
           <div className="field">
             <label htmlFor="b-type">What are we making?</label>
             <select id="b-type" name="project" defaultValue={initialProject}>
-              <option>Studio project</option>
-              <option>Digital Academy</option>
-              <option>The Lab</option>
-              <option>Not sure yet</option>
+              {(["Studio project", "Digital Academy", "The Lab", "Not sure yet"].includes(initialProject)
+                ? ["Studio project", "Digital Academy", "The Lab", "Not sure yet"]
+                : [initialProject, "Studio project", "Digital Academy", "The Lab", "Not sure yet"]
+              ).map((o) => (
+                <option key={o}>{o}</option>
+              ))}
             </select>
           </div>
           <div className="field field--wide">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import Footer from "../components/Footer";
-import Header from "../components/Header";
-import ContactForm from "../components/ContactForm";
+import StartProject from "../components/home/StartProject";
+import SiteShell from "../components/site/SiteShell";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -33,117 +33,70 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     : projectParam ?? "";
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#0b0f17]">
-      <Header />
-
-      <main id="main-content">
-        <section className="border-b border-black/10">
-          <div className="sld-container grid min-h-[62svh] items-end gap-12 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-24">
-            <div>
-              <p className="sld-label text-[#316bff]">Contact</p>
-
-              <h1 className="sld-display mt-8 max-w-5xl">
-                Start with the idea
-                <span className="text-[#316bff]">.</span>
-              </h1>
-            </div>
-
-            <div className="border-t border-black/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="sld-body-large max-w-xl text-black/58">
-                Bring the problem, the half formed thought or the thing that
-                has been sitting in your head longer than it should.
-              </p>
-            </div>
+    <SiteShell current="home">
+      <section className="phero phero--short" aria-labelledby="c-title">
+        <div className="container phero__grid">
+          <div className="phero__text">
+            <h1 id="c-title">Start with the idea</h1>
+            <p className="lead">Bring the problem, the half-formed thought or the thing that has been sitting in your head longer than it should.</p>
           </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container grid gap-16 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <div className="flex items-center gap-4 text-black/45">
-                <span className="sld-label text-[#316bff]">001</span>
-                <span className="sld-label">Start here</span>
-              </div>
-
-              <h2 className="sld-heading-two mt-9 max-w-4xl">
-                Let&apos;s build something worth remembering
-                <span className="text-[#316bff]">.</span>
-              </h2>
-
-              <p className="sld-body-large mt-7 max-w-xl text-black/58">
-                Tell us what you are trying to solve, what deserves to exist
-                and where the opportunity might be.
-              </p>
-
-              <div className="mt-12 grid gap-8 border-t border-black/10 pt-8">
-                <div>
-                  <p className="sld-label text-black/40">Email</p>
-                  <a
-                    href="mailto:hello@storylabdigital.co.za"
-                    className="mt-3 inline-block text-lg font-light transition-colors hover:text-[#316bff]"
-                  >
-                    hello@storylabdigital.co.za
-                  </a>
-                </div>
-
-                <div>
-                  <p className="sld-label text-black/40">Based in</p>
-                  <p className="mt-3 text-lg font-light">
-                    Cape Town
-                    <br />
-                    Working worldwide
-                  </p>
-                </div>
-
-                <div>
-                  <p className="sld-label text-black/40">Smaller request?</p>
-                  <a
-                    href="/the-lab"
-                    className="mt-3 inline-block text-lg font-light transition-colors hover:text-[#316bff]"
-                  >
-                    Send it to The Lab →
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <ContactForm initialProject={initialProject} />
-          </div>
-        </section>
-
-        <section className="border-y border-black/10 bg-white py-20 sm:py-24">
-          <div className="sld-container">
-            <p className="sld-label text-[#316bff]">Good to know</p>
-
-            <h2 className="sld-heading-two mt-8 max-w-5xl">
-              Clear thinking first.
-              <br />
-              Production second.
-            </h2>
-
-            <p className="sld-body-large mt-7 max-w-2xl text-black/58">
-              We do not force every request into a service package. The right
-              format comes after the right question.
-            </p>
-
-            <p className="mt-7 max-w-2xl border-t border-black/10 pt-7 text-base leading-7 text-black/58 sm:text-lg">
-              Need a website, Shopify store or a system built, not just a story
-              told? That&apos;s{" "}
-              <Link
-                href="https://www.40plus.co.za"
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-[#0b0f17] underline decoration-[#316bff]/45 underline-offset-4 transition-colors hover:text-[#316bff]"
-              >
-                40 Plus Consulting
-              </Link>
-              .
+          <div className="phero__side">
+            <p className="note note--flat">
+              Messy ideas welcome. I&apos;ll put the kettle on.
+              <span className="note__who"><strong>Quill</strong>, Employee #1</span>
             </p>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <Footer />
-    </div>
+      <section id="start" className="section section--tight" aria-labelledby="start-title">
+        <div className="container start">
+          <div className="start__facts">
+            <div>
+              <h2 id="start-title">Let&apos;s build something worth remembering</h2>
+              <p className="lead" style={{ marginTop: "var(--space-lg)" }}>Send a short brief, or ask for a meet and greet first.</p>
+            </div>
+            <dl>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:hello@storylabdigital.co.za" className="link">hello@storylabdigital.co.za</a></dd>
+              </div>
+              <div>
+                <dt>Who you&apos;ll work with</dt>
+                <dd>Chris and Quill, from the first question to the final frame.</dd>
+              </div>
+              <div>
+                <dt>Studio</dt>
+                <dd>Cape Town, working worldwide</dd>
+              </div>
+              <div>
+                <dt>Smaller request?</dt>
+                <dd><Link href="/the-lab" className="link">Send it to The Lab</Link></dd>
+              </div>
+              <div>
+                <dt>Elsewhere</dt>
+                <dd><a href={siteConfig.social.linkedin} className="link" rel="noopener">LinkedIn</a></dd>
+              </div>
+            </dl>
+          </div>
+          <StartProject initialProject={initialProject || "Studio project"} />
+        </div>
+      </section>
+
+      <section className="section--quote band" aria-labelledby="clear-title">
+        <div className="container fit">
+          <div>
+            <h2 id="clear-title" className="h-title">Clear thinking first, production second</h2>
+          </div>
+          <div>
+            <p className="prose">We don&apos;t force every request into a service package. The right format comes after the right question.</p>
+            <p className="prose" style={{ marginTop: "var(--space-md)" }}>
+              Need a website, Shopify store or a system built, not just a story told? That&apos;s{" "}
+              <Link href="https://www.40plus.co.za" target="_blank" rel="noreferrer" className="link">40 Plus Consulting</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

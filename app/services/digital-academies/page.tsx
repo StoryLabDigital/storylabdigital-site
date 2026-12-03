@@ -62,8 +62,8 @@ export default function DigitalAcademiesPage() {
           </div>
           <div className="kinds">
             <article className="sheet crop">
-              <p className="kinds__tag">For an industry</p>
               <h3>An academy you offer to others</h3>
+              <p className="kinds__tag">For an industry</p>
               <p>Your expertise as a learning brand that members, clients or a whole sector sign up to, like ICTS Academy for the retirement fund industry.</p>
               <h4>What it delivers</h4>
               <ul>
@@ -74,8 +74,8 @@ export default function DigitalAcademiesPage() {
               </ul>
             </article>
             <article className="sheet crop">
-              <p className="kinds__tag">For your team</p>
               <h3>An academy for your own people</h3>
+              <p className="kinds__tag">For your team</p>
               <p>Training for staff in one place: onboarding, compliance, products and processes, taught the same way to everyone.</p>
               <h4>What it delivers</h4>
               <ul>
