@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "index of work",
+  "theme": "studio",
+  "axes": "light/roman-serif/cool",
+  "hero": "Poster",
+  "nav": "floating pill",
+  "footer": "mast",
+  "imagery": "own films reel, posters, Quill renders, Kids covers",
+  "photos": [],
+  "entry": "/",
+  "sections": [
+   "hero",
+   "offers rows",
+   "work index + pinned preview",
+   "clients + words",
+   "Save Squad showcase",
+   "Quill desk",
+   "Kids split",
+   "start form"
+  ],
+  "signature": "Quill presenting a reel of the studio films, greeting by Cape Town time",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "StoryLabDigital homepage redesign",
+  "fingerprint": "47e9b2",
+  "date": "2026-12-03"
+ }
+]

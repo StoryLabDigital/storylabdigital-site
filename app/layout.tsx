@@ -1,13 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  preload: true,
-});
 
 const siteUrl = "https://www.storylabdigital.co.za";
 
@@ -137,7 +129,6 @@ export default function RootLayout({
   return (
     <html
       lang="en-ZA"
-      className={inter.variable}
       suppressHydrationWarning
     >
       <body>

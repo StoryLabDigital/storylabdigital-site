@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 
-import Footer from "@/app/components/Footer";
-import Header from "@/app/components/Header";
+import SiteShell from "@/app/components/site/SiteShell";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -24,18 +21,21 @@ export const metadata: Metadata = {
 
 const books = [
   {
+    n: 1,
     title: "On the Farm",
     detail: "Meet familiar farm animals through colouring, tracing and discovery.",
     image: "/kids/on-the-farm.webp",
     alt: "Little Wild Explorers On the Farm activity book cover",
   },
   {
+    n: 2,
     title: "Into the Wild",
     detail: "Take a first safari with friendly wildlife and hands-on activities.",
     image: "/kids/into-the-wild.webp",
     alt: "Little Wild Explorers Into the Wild activity book cover",
   },
   {
+    n: 3,
     title: "Africa",
     detail: "Explore African wildlife with animal facts, tracks and challenges.",
     image: "/kids/africa-cover.webp",
@@ -45,217 +45,112 @@ const books = [
 
 export default function KidsPage() {
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#0b0f17]">
-      <Header />
-
-      <main id="main-content">
-        <section className="overflow-hidden border-b border-black/10 bg-[#fff4d8]">
-          <div className="sld-container grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-24">
-            <div>
-              <p className="sld-label text-[#286747]">StoryLabDigital Kids</p>
-              <h1 className="mt-7 max-w-3xl text-5xl font-light leading-[0.96] tracking-[-0.065em] sm:text-7xl lg:text-[5.5rem]">
-                Big adventures for
-                <br />
-                <span className="font-medium text-[#286747]">little minds.</span>
-              </h1>
-              <p className="mt-7 max-w-xl text-base leading-8 text-black/65 sm:text-lg">
-                Little Wild Explorers turns animal curiosity into a hands-on
-                adventure. Printable activity books invite children to colour,
-                trace, discover and play, with room for grown-ups to join in.
-              </p>
-
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a
-                  href={siteConfig.kids.etsy}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sld-button inline-flex items-center justify-center border border-[#286747] bg-[#286747] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#17452f] hover:bg-[#17452f]"
-                >
-                  Shop the Kids collection
-                </a>
-                <a
-                  href={siteConfig.kids.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sld-button inline-flex items-center justify-center border border-[#0b0f17]/45 px-6 py-3 text-sm font-semibold text-[#0b0f17] transition-colors hover:border-[#0b0f17] hover:bg-white"
-                >
-                  Follow the adventures
-                </a>
+    <SiteShell current="kids">
+      <div className="kidsland">
+        <section className="phero" aria-labelledby="kids-title">
+          <div className="container phero__grid">
+            <div className="phero__text">
+              <p className="phero__crumb">StoryLabDigital Kids, ages 3 to 6</p>
+              <h1 id="kids-title">Big adventures for little minds</h1>
+              <p className="lead">Printable animal books to colour, trace, discover and play, with room for grown-ups to join in.</p>
+              <div className="phero__actions">
+                <a href={siteConfig.kids.etsy} target="_blank" rel="noreferrer" className="btn btn--note">Shop the Kids collection</a>
+                <a href={siteConfig.kids.instagram} target="_blank" rel="noreferrer" className="btn btn--ticket">Follow the adventures</a>
               </div>
-              <p className="mt-5 text-sm leading-6 text-black/48">
-                Digital downloads, ready to print at home or in the classroom.
-              </p>
             </div>
-
-            <div className="relative overflow-hidden border border-black/10 bg-white p-2 shadow-[0_22px_70px_rgba(66,54,25,0.14)] sm:p-3">
-              <div className="relative aspect-[3/1] overflow-hidden bg-[#fff8e9]">
-                <Image
-                  src="/kids/safari-adventures.webp"
-                  alt="StoryLabDigital Kids Little Wild Explorers animals with printable activity pages"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-contain"
-                />
+            <div className="phero__visual">
+              <div className="kidsland__pic" data-slot="kids-hero" data-alt="StoryLabDigital Kids, digital and printable" data-kind="product">
+                <img src="/kids/jungle-activities.webp" alt="StoryLabDigital Kids activity pages with a lion, an elephant and crayons" width={1254} height={1254} fetchPriority="high" />
               </div>
-              <p className="px-4 py-3 text-center font-mono text-xs uppercase tracking-[0.16em] text-black/50 sm:py-4">
-                Colour · Trace · Discover · Play
+              <p className="note">
+                Hi, I&apos;m Quill. Let me show you the books.
+                <span className="note__who"><strong>Quill</strong>, your guide</span>
               </p>
             </div>
           </div>
         </section>
 
-        <section className="sld-section bg-white">
-          <div className="sld-container">
-            <div className="grid gap-7 border-b border-black/15 pb-9 sm:grid-cols-[0.7fr_1.3fr] sm:items-end">
-              <p className="sld-label text-[#286747]">The Starter Collection</p>
-              <div>
-                <h2 className="text-4xl font-light leading-[1.02] tracking-[-0.055em] sm:text-6xl">
-                  Three books. One very wild start.
-                </h2>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-black/58 sm:text-lg">
-                  The Little Wild Explorers Starter Collection brings together
-                  On the Farm, Into the Wild and Africa: three complete books
-                  with 81 pages and 60 activities to explore.
-                </p>
+        <section className="section band" aria-labelledby="starter-title">
+          <div className="container kids">
+            <div className="kids__pic" data-slot="starter" data-alt="The Starter Collection" data-kind="product">
+              <img src="/kids/starter-collection.webp" alt="Little Wild Explorers Starter Collection: On the Farm, Into the Wild and Africa; 81 pages and 60 activities" loading="lazy" width={1600} height={1280} />
+            </div>
+            <div className="kids__text">
+              <h2 id="starter-title">Three books, one very wild start</h2>
+              <p className="lead">The Starter Collection brings together On the Farm, Into the Wild and Africa.</p>
+              <dl className="facts">
+                <div><dt>Books</dt><dd>3</dd></div>
+                <div><dt>Pages</dt><dd>81</dd></div>
+                <div><dt>Activities</dt><dd>60</dd></div>
+              </dl>
+              <div className="kids__actions">
+                <a href={siteConfig.kids.etsy} target="_blank" rel="noreferrer" className="btn btn--note" aria-label="Shop the Little Wild Explorers Starter Collection on Etsy">Find it on Etsy</a>
               </div>
             </div>
-
-            <a
-              href={siteConfig.kids.etsy}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Shop the Little Wild Explorers Starter Collection on Etsy"
-              className="group mt-10 block overflow-hidden border border-black/10 bg-[#fff8e9] transition-shadow hover:shadow-[0_20px_60px_rgba(30,49,31,0.12)]"
-            >
-              <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="relative aspect-[1.25] overflow-hidden bg-[#f4ecd8]">
-                  <Image
-                    src="/kids/starter-collection.webp"
-                    alt="Little Wild Explorers Starter Collection: On the Farm, Into the Wild and Africa; 81 pages and 60 activities"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-contain transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                </div>
-                <div className="flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
-                  <div>
-                    <p className="sld-label text-[#286747]">The complete starter set</p>
-                    <h3 className="mt-5 text-3xl font-light leading-tight tracking-[-0.045em] sm:text-5xl">
-                      More adventures.
-                      <br />
-                      More to discover.
-                    </h3>
-                    <p className="mt-5 max-w-lg leading-7 text-black/58">
-                      Three themed books bring together 20 animals per book,
-                      hands-on pages and plenty of reasons to reach for the
-                      crayons again.
-                    </p>
-                    <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-black/48">
-                      3 complete books · 81 pages · 60 activities
-                    </p>
-                  </div>
-                  <span className="sld-button inline-flex w-fit items-center justify-center border border-[#286747] bg-[#286747] px-6 py-3 text-sm font-semibold text-white transition-colors group-hover:border-[#17452f] group-hover:bg-[#17452f]">
-                    Find the Starter Collection on Etsy
-                  </span>
-                </div>
-              </div>
-            </a>
           </div>
         </section>
 
-        <section id="books" className="sld-section border-y border-black/10 bg-[#f7f7f5]">
-          <div className="sld-container">
-            <p className="sld-label text-[#286747]">Pick an adventure</p>
-            <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <h2 className="max-w-3xl text-4xl font-light leading-[1.02] tracking-[-0.055em] sm:text-6xl">
-                Small hands. Big discoveries.
-              </h2>
-              <a
-                href={siteConfig.kids.etsy}
-                target="_blank"
-                rel="noreferrer"
-                className="sld-button inline-flex w-fit items-center justify-center border border-[#286747] px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#286747] hover:text-white"
-              >
-                Browse the Etsy shop
-              </a>
+        <section className="section" aria-labelledby="books-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="books-title">Small hands, big discoveries</h2>
+              <div className="head__side">
+                <p className="lead">Each book has 20 animals and plenty of reasons to reach for the crayons again.</p>
+              </div>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-3">
+            <ul className="books3">
               {books.map((book) => (
-                <a
-                  key={book.title}
-                  href={siteConfig.kids.etsy}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex h-full flex-col border border-black/10 bg-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(30,49,31,0.10)]"
-                >
-                  <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-[#fff8e9] p-4 sm:p-6">
-                    <Image
-                      src={book.image}
-                      alt={book.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <p className="sld-label text-[#286747]">Little Wild Explorers</p>
-                    <h3 className="mt-4 text-2xl font-medium tracking-[-0.035em]">{book.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-black/58">{book.detail}</p>
-                    <span className="mt-7 border-t border-black/10 pt-4 text-sm font-semibold text-[#286747]">
-                      View on Etsy
+                <li key={book.title}>
+                  <a href={siteConfig.kids.etsy} target="_blank" rel="noreferrer">
+                    <span className="books3__cover">
+                      <img src={book.image} alt={book.alt} loading="lazy" width={1055} height={1491} />
                     </span>
-                  </div>
-                </a>
+                    <span className="books3__tag">Book {book.n}</span>
+                    <span className="books3__title">{book.title}</span>
+                    <span className="books3__text">{book.detail}</span>
+                    <span className="link">View on Etsy</span>
+                  </a>
+                </li>
               ))}
-            </div>
-            <p className="mt-5 text-xs leading-5 text-black/45">
-              Each book is a digital download. Check the Etsy listing for its
-              current file details before you buy.
-            </p>
+            </ul>
           </div>
         </section>
 
-        <section className="bg-[#286747] py-16 text-white sm:py-20">
-          <div className="sld-container grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="sld-label text-white/65">For parents, carers and teachers</p>
-              <h2 className="mt-5 max-w-3xl text-4xl font-light leading-[1.02] tracking-[-0.055em] sm:text-6xl">
-                Make room for a little exploring.
-              </h2>
-              <p className="mt-5 max-w-2xl leading-7 text-white/75">
-                Print a page, pick an animal and let curiosity take it from
-                there. Find the activity books on Etsy, or follow StoryLabDigital
-                Kids for new ideas and previews.
+        <section className="section band" aria-labelledby="inside-title">
+          <div className="container kids kids--flip">
+            <div className="kids__text">
+              <h2 id="inside-title">What&apos;s inside</h2>
+              <ul className="verbs" aria-label="In every book">
+                <li>Colour</li>
+                <li>Trace</li>
+                <li>Discover</li>
+                <li>Play</li>
+              </ul>
+              <p className="prose">Each book is a digital download, ready to print at home or in the classroom. Check the Etsy listing for its current file details before you buy.</p>
+              <p className="tip">
+                <img src="/quill/quill-coffee.webp" alt="" width={56} height={56} loading="lazy" />
+                <span>Quill&apos;s tip: print two copies. Someone always wants the lion.</span>
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={siteConfig.kids.etsy}
-                target="_blank"
-                rel="noreferrer"
-                className="sld-button inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#e7f2dd]"
-                style={{ color: "#286747" }}
-              >
-                Visit the Etsy shop
-              </a>
-              <a
-                href={siteConfig.kids.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Follow StoryLabDigital Kids on Instagram"
-                className="sld-button inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-semibold text-[#286747] transition-colors hover:bg-[#e7f2dd]"
-                style={{ color: "#286747" }}
-              >
-                Follow on Instagram
-              </a>
+            <div className="kids__pic" data-slot="inside" data-alt="Pages from the Africa book" data-kind="product">
+              <img src="/kids/africa-activity-book.webp" alt="Activity pages from Little Wild Explorers Africa: a lion, an elephant and a giraffe to colour and trace" loading="lazy" width={1536} height={1024} />
             </div>
           </div>
         </section>
-      </main>
 
-      <Footer />
-    </div>
+        <section className="section--quote" aria-labelledby="explore-title">
+          <div className="container close">
+            <div>
+              <h2 id="explore-title">Make room for a little exploring</h2>
+              <p className="prose" style={{ marginTop: "var(--space-md)" }}>Print a page, pick an animal and let curiosity take it from there.</p>
+            </div>
+            <div className="close__actions">
+              <a href={siteConfig.kids.etsy} target="_blank" rel="noreferrer" className="btn btn--note">Visit the Etsy shop</a>
+              <a href={siteConfig.kids.instagram} target="_blank" rel="noreferrer" className="btn btn--ticket">Kids on Instagram</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </SiteShell>
   );
 }

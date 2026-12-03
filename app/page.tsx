@@ -1,588 +1,268 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import ClientLogoGrid from "./components/ClientLogoGrid";
-import FeaturedWork from "./components/FeaturedWork";
-import FieldNotesFeature from "./components/FieldNotesFeature";
-import Footer from "./components/Footer";
-import Header from "./components/Header";
-import SectionHeading from "./components/SectionHeading";
-import Testimonials from "./components/Testimonials";
+import { clients, siteConfig, testimonials } from "@/data/site";
+
+import { QuillNote, ReelVideo } from "./components/home/HeroReel";
+import StartProject from "./components/home/StartProject";
+import WorkIndex from "./components/home/WorkIndex";
+import SiteShell from "./components/site/SiteShell";
+
 
 export const metadata: Metadata = {
-  title: "Ideas Worth Remembering",
+  title: "Animated films and learning people remember",
   description:
-    "StoryLabDigital is the specialist creative studio of 40 Plus Consulting, creating memorable work through film, animation and AI-assisted production.",
-  alternates: {
-    canonical: "/",
-  },
+    "StoryLabDigital is a Cape Town creative studio making brand films, animated learning series, explainers and digital academies. The specialist creative studio of 40 Plus Consulting.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "StoryLabDigital | Ideas Worth Remembering",
-    description:
-      "Independent Creative Studio. Different. On Purpose.",
+    title: "StoryLabDigital | Animated films and learning people remember",
+    description: "Brand films, animated learning, explainers and digital academies, made in Cape Town.",
     url: "/",
   },
 };
 
-const principles = [
-  {
-    number: "01",
-    title: "Curiosity",
-    text: "creates better business.",
-  },
-  {
-    number: "02",
-    title: "Ideas",
-    text: "before deliverables.",
-  },
-  {
-    number: "03",
-    title: "Different",
-    text: "on purpose.",
-  },
-  {
-    number: "04",
-    title: "AI",
-    text: "amplifies creativity. It does not replace it.",
-  },
-  {
-    number: "05",
-    title: "Partnerships",
-    text: "over transactions.",
-  },
-] as const;
-
-const formats = [
-  {
-    title: "Film & campaign content",
-    text: "Brand films and campaigns built around a question worth asking, not a brief worth filling.",
-  },
-  {
-    title: "Animated learning",
-    text: "Complex material turned into series people actually finish. Save Squad is ten episodes and counting.",
-  },
-  {
-    title: "Explainers & awareness content",
-    text: "Cyber-awareness, reform, internal comms. Made to land, not just inform.",
-  },
-  {
-    title: "AI-assisted production",
-    text: "Concept art, avatars, voice-over, rapid content. Faster, without the craft going missing.",
-  },
-] as const;
-
-const questions = [
-  {
-    expected: "What video do you need?",
-    better: "What should people remember?",
-  },
-  {
-    expected: "What should we make?",
-    better: "Why does this deserve to exist?",
-  },
-  {
-    expected: "What is the deliverable?",
-    better: "What is the opportunity?",
-  },
-] as const;
+const films = [
+  { slug: "save-squad", title: "Save Squad", client: "Alexforbes", kind: "Learning series", href: "/work/save-squad", poster: "/home/save-squad.webp" },
+  { slug: "what-if", title: "What If", client: "StoryLabDigital", kind: "Campaign", href: "/work#what-if", poster: "/home/whatif.webp" },
+  { slug: "reforms-in-the-roar", title: "Reforms in the Roar", client: "Motswedi", kind: "Explainer", href: "/work#reforms-in-the-roar", poster: "/home/reforms-in-the-roar.webp" },
+  { slug: "clickbait-chaos", title: "Clickbait Chaos", client: "Datagr8", kind: "Cyber awareness", href: "/work#clickbait-chaos", poster: "/home/clickbait-chaos.webp" },
+  { slug: "kayak-and-hippo", title: "Kayak & Hippo", client: "EBnet", kind: "Campaign", href: "/work#kayak-and-hippo", poster: "/home/kayak-hippo.webp" },
+  { slug: "seeds-of-growth", title: "Seeds of Growth", client: "Motswedi", kind: "Corporate", href: "/work#seeds-of-growth", poster: "/home/seeds-of-growth.webp" },
+];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#0b0f17]">
-      <Header />
+    <SiteShell current="home">
 
-      <main id="main-content">
-        <section className="relative overflow-hidden border-b border-black/10">
-          <div
-            aria-hidden="true"
-            className="absolute right-[8%] top-16 h-3 w-3 rounded-full bg-[#316bff] sm:top-24"
-          />
-
-          <div className="sld-container grid min-h-[calc(100svh-var(--header-height))] items-end gap-14 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
-            <div className="pb-2">
-              <p className="sld-label text-black/45">
-                Independent Creative Studio
-              </p>
-
-              <h1 className="sld-display-xl mt-8 max-w-5xl">
-                Ideas worth
-                <br />
-                remembering
-                <span className="text-[#316bff]">.</span>
-              </h1>
-
-              <p className="sld-body-large mt-9 max-w-xl text-black/58">
-                We help businesses, brands and agencies turn complex ideas into
-                stories people understand and remember. Work that earns
-                attention instead of asking for it.
-              </p>
-
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link
-                  href="/work"
-                  className="sld-button sld-button-primary"
-                >
-                  Explore the work
-                </Link>
-
-                <Link
-                  href="/field-notes"
-                  className="sld-button sld-button-secondary"
-                >
-                  Read Field Notes
-                </Link>
+        <section className="hero" aria-labelledby="hero-title">
+          <ReelVideo />
+          <div className="hero__scrim" aria-hidden="true" />
+          <div className="container hero__inner">
+            <div className="hero__text">
+              <h1 id="hero-title">Animated films and learning people remember</h1>
+              <p className="lead">A Cape Town studio for brand films, explainers and digital academies.</p>
+              <div className="hero__actions">
+                <a href="#start" className="btn btn--note">Start a project</a>
+                <a href="#work" className="btn btn--ticket">See the work</a>
               </div>
+            </div>
+            <div className="hero__quill">
+              <QuillNote />
+              <img src="/quill/quill-coffee.webp" alt="Quill the llama, StoryLabDigital's Employee #1, holding a coffee mug" width={800} height={1200} fetchPriority="high" />
+            </div>
+          </div>
+        </section>
 
-              <p className="mt-7 text-sm leading-6 text-black/45">
-                The specialist creative studio of{" "}
-                <a
-                  href="https://www.40plus.co.za"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-black/70 underline decoration-[#316bff]/55 underline-offset-4 transition-colors hover:text-[#316bff]"
-                >
-                  40 Plus Consulting ↗
-                </a>
+        <section id="services" className="section" aria-labelledby="services-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="services-title">Three ways to work together</h2>
+              <div className="head__side">
+                <p className="lead">Every project starts with a conversation, then a plan and a price built around it.</p>
+                <p className="scribble">Not sure which? Ask. I&apos;ll fetch Chris.</p>
+              </div>
+            </div>
+            <ul className="offers">
+              <li className="offer" data-reveal style={{ ["--i" as string]: 0 }}>
+                <h3>Studio projects</h3>
+                <div className="offer__body">
+                  <p>Brand films, animated learning series and explainers that make complex ideas easy to follow.</p>
+                  <p className="offer__proof">Save Squad for Alexforbes, Reforms in the Roar for Motswedi, Clickbait Chaos for Datagr8.</p>
+                </div>
+                <Link href="/services/studio-projects" className="link offer__go">More on studio projects</Link>
+              </li>
+              <li className="offer" data-reveal style={{ ["--i" as string]: 1 }}>
+                <h3>Digital Academies</h3>
+                <div className="offer__body">
+                  <p>Your training turned into a branded online academy, with learning films to fill it.</p>
+                  <p className="offer__proof">
+                    Built for <a href="https://www.ictsacademy.co.za" className="link" rel="noopener">ICTS Academy</a>.
+                  </p>
+                </div>
+                <Link href="/services/digital-academies" className="link offer__go">How an academy works</Link>
+              </li>
+              <li className="offer" data-reveal style={{ ["--i" as string]: 2 }}>
+                <h3>The Lab</h3>
+                <div className="offer__body">
+                  <p>Quick AI-assisted content on request: images, short videos, voice-over and avatar videos.</p>
+                  <p className="offer__proof">Send the idea, get a clear estimate, approve it, receive the work.</p>
+                </div>
+                <Link href="/the-lab" className="link offer__go">Step into The Lab</Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="work" className="section band" aria-labelledby="work-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="work-title">The work, film by film</h2>
+              <div className="head__side">
+                <p className="lead">Learning series, explainers and campaigns for teams across South Africa.</p>
+                <p className="scribble">Point at a title. I&apos;ll roll the film.</p>
+              </div>
+            </div>
+            <WorkIndex films={films} />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="clients-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="clients-title">Teams we&apos;ve made work for</h2>
+            </div>
+            <ul className="logos" aria-label="Clients">
+              {clients.map((client) => (
+                <li key={client.name}>
+                  <img src={client.logo} alt={client.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+            <div className="words">
+              {testimonials.map((t) => (
+                <figure key={t.name}>
+                  <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                  <figcaption>
+                    <strong>{t.name}</strong>, {t.role} at {t.company}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section band" aria-labelledby="case-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="case-title">Ten stories, one learning world</h2>
+              <div className="head__side">
+                <p className="lead">Save Squad makes financial lessons easier to understand and harder to forget.</p>
+                <p className="scribble">My favourite. Don&apos;t tell the others.</p>
+              </div>
+            </div>
+            <div className="case">
+              <Link href="/work/save-squad" className="case__lead crop" data-slot="case-lead" data-alt="Save Squad key art" data-kind="product" aria-label="Open the Save Squad case study">
+                <img src="/home/save-squad.webp" alt="" loading="lazy" width={1600} height={851} />
+              </Link>
+              <div className="case__side">
+                <div className="case__still" data-slot="case-still" data-alt="Save Squad episode still" data-kind="product">
+                  <img src="/save-squad/episode-01-karabo.webp" alt="A still from the Save Squad episode with Karabo" loading="lazy" width={1400} height={768} />
+                </div>
+                <div className="case__facts">
+                  <dl>
+                    <dt>Client</dt>
+                    <dd>Alexforbes</dd>
+                    <dt>Made</dt>
+                    <dd>An animated learning series for young people</dd>
+                  </dl>
+                  <Link href="/work/save-squad" className="link">Open the case study</Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="desk-title">
+          <div className="container desk">
+            <div className="desk__quill">
+              <img src="/quill/quill-field-notes.webp" alt="Quill the llama in a StoryLab hoodie, reading his field notebook" loading="lazy" width={1024} height={1536} />
+            </div>
+            <div className="desk__body">
+              <div>
+                <h2 id="desk-title">From Quill&apos;s desk</h2>
+                <p className="lead" style={{ marginTop: "var(--space-lg)" }}>
+                  &ldquo;Every project starts in my notebook. Here are a few pages.&rdquo; Ideas, observations and experiments, collected by Quill.
+                </p>
+              </div>
+              <ul className="issues">
+                <li>
+                  <a href="/field-notes/StoryLabDigital_FieldNotes_Issue001_Interactive.pdf">
+                    <img src="/field-notes/field-notes-issue-001-cover.jpg" alt="" loading="lazy" width={72} height={96} />
+                    <span className="issues__title">Field Notes, Issue 001</span>
+                    <span className="issues__kind">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <Link href="/field-notes/002">
+                    <img src="/field-notes/notebook-002-cover.jpg" alt="" loading="lazy" width={72} height={96} />
+                    <span className="issues__title">How to turn an idea into something real</span>
+                    <span className="issues__kind">Notebook 002</span>
+                  </Link>
+                </li>
+              </ul>
+              <p>
+                <Link href="/field-notes" className="link">Everything in Quill&apos;s Notebook</Link>
               </p>
             </div>
+          </div>
+        </section>
 
-            <aside className="border-t border-black/10 pt-6 lg:border-l lg:border-t-0 lg:pb-3 lg:pl-10 lg:pt-0">
-              <div className="grid gap-8">
+        <section id="kids" className="section band" aria-labelledby="kids-title">
+          <div className="container kids">
+            <div className="kids__pic crop" data-slot="kids" data-alt="The Little Wild Explorers Starter Collection" data-kind="product">
+              <img src="/kids/starter-collection.webp" alt="The three Little Wild Explorers books: On the Farm, Into the Wild and Africa" loading="lazy" width={1600} height={1280} />
+            </div>
+            <div className="kids__text">
+              <h2 id="kids-title">StoryLabDigital Kids</h2>
+              <p className="lead">Printable colouring and tracing books for children aged 3 to 6, made to share with a parent or teacher.</p>
+              <ul className="books">
+                <li>Little Wild Explorers: On the Farm <span>Book 1</span></li>
+                <li>Little Wild Explorers: Into the Wild <span>Book 2</span></li>
+                <li>Little Wild Explorers: Africa <span>Book 3</span></li>
+                <li>The Starter Collection <span>All three</span></li>
+              </ul>
+              <p className="tip">
+                <img src="/quill/quill-coffee.webp" alt="" width={56} height={56} loading="lazy" />
+                <span>Quill&apos;s tip: start with the Starter Collection and get all three books together.</span>
+              </p>
+              <div className="kids__actions">
+                <a href={siteConfig.kids.etsy} className="btn btn--ticket" rel="noopener">Visit the Kids shop</a>
+                <Link href="/kids" className="link" style={{ alignSelf: "center" }}>More about the books</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="start" className="section section--l" aria-labelledby="start-title">
+          <div className="container start">
+            <div className="start__facts">
+              <div>
+                <h2 id="start-title">Start a project</h2>
+                <p className="lead" style={{ marginTop: "var(--space-lg)" }}>Send a short brief, or ask for a meet and greet first.</p>
+                <p className="scribble" style={{ marginTop: "var(--space-lg)" }}>I&apos;ll put the kettle on.</p>
+              </div>
+              <dl>
                 <div>
-                  <p className="sld-label text-[#316bff]">Different</p>
-                  <p className="mt-3 text-2xl font-light tracking-[-0.035em]">
-                    On Purpose.
-                  </p>
+                  <dt>Email</dt>
+                  <dd><a href={`mailto:${siteConfig.email}`} className="link">{siteConfig.email}</a></dd>
                 </div>
-
-                <div className="border-t border-black/10 pt-6">
-                  <p className="sld-label text-black/40">Based in</p>
-                  <p className="mt-3 text-lg font-light">
-                    Cape Town
-                    <br />
-                    Working worldwide
-                  </p>
+                <div>
+                  <dt>Who you&apos;ll work with</dt>
+                  <dd>Chris and Quill, from the first question to the final frame.</dd>
                 </div>
-
-                <div className="border-t border-black/10 pt-6">
-                  <p className="sld-label text-black/40">Built around</p>
-                  <p className="mt-3 text-lg font-light">
-                    Curiosity
-                    <br />
-                    Ideas
-                    <br />
-                    Craft
-                  </p>
+                <div>
+                  <dt>How we work</dt>
+                  <dd>We start by asking what people should remember. Then we plan it, price it and make it with you.</dd>
                 </div>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container grid items-end gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <div>
-              <div className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.28em] text-black/45">
-                <span className="text-[#316bff]">001</span>
-                <span>A note on curiosity</span>
-              </div>
-
-              <h2 className="mt-8 max-w-4xl text-4xl font-light leading-[1.03] tracking-[-0.05em] sm:text-6xl lg:text-[4.5rem]">
-                Question everything.
-                <br />
-                <span className="text-[#316bff]">
-                  Especially the obvious.
-                </span>
-              </h2>
-
-              <p className="mt-7 max-w-2xl text-base leading-8 text-black/55 sm:text-lg">
-                Most businesses do not need more content. They need something
-                worth remembering. We do not begin with cameras or software.
-                We begin with curiosity.
-              </p>
-            </div>
-
-            <figure className="mx-auto w-full max-w-sm lg:max-w-md">
-              <div className="relative mx-auto aspect-[2/3] w-full max-w-[22rem]">
-                <Image
-                  src="/quill/quill-coffee.webp"
-                  alt="Quill, StoryLabDigital Employee Number One, holding his coffee"
-                  fill
-                  sizes="(max-width: 1024px) 352px, 448px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-
-              <figcaption className="border-t border-black/15 pt-5">
-                <p className="sld-label text-[#316bff]">
-                  Quill · Employee #1
-                </p>
-                <p className="mt-2 max-w-sm font-mono text-xs leading-6 text-black/50 sm:text-sm">
-                  Collected the questions. Misplaced the answers. Kept the
-                  coffee.
-                </p>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="border-y border-black/10 bg-white py-16 sm:py-20 lg:py-24">
-          <div className="sld-container">
-            <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="sld-label text-[#316bff]">
-                  Quill&apos;s Special Showcase
-                </p>
-                <h2 className="mt-3 text-3xl font-light tracking-[-0.04em] sm:text-4xl">
-                  Save Squad
-                  <span className="text-[#316bff]">.</span>
-                </h2>
-              </div>
-
-              <p className="max-w-md text-sm leading-6 text-black/50">
-                Ten stories. One animated learning world. The project Quill
-                keeps pointing at when someone asks what StoryLabDigital can do.
-              </p>
-            </div>
-
-            <article className="overflow-hidden bg-[#0b0f17] text-white">
-              <Link
-                href="/work/save-squad"
-                aria-label="View the full Save Squad case study"
-                className="group grid lg:grid-cols-[1.2fr_0.8fr]"
-              >
-                <div className="relative aspect-video overflow-hidden bg-white lg:aspect-auto lg:min-h-[31rem]">
-                  <Image
-                    src="/save-squad/hero.webp"
-                    alt="Save Squad animated heroes created for Alexforbes"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-contain"
-                  />
+                <div>
+                  <dt>Studio</dt>
+                  <dd>Cape Town, working worldwide</dd>
                 </div>
-
-                <div className="flex flex-col justify-between gap-16 p-8 sm:p-10 lg:p-12">
-                  <div>
-                    <p className="sld-label text-[#6f97ff]">
-                      Case study · Alexforbes
-                    </p>
-                    <h3 className="sld-heading-three mt-7">
-                      Ten stories.
-                      <br />
-                      One animated learning world.
-                    </h3>
-                    <p className="mt-6 max-w-lg leading-7 text-white/62">
-                      How StoryLabDigital adapted financial-literacy stories
-                      into the complete ten-episode Save Squad series.
-                    </p>
-                  </div>
-
-                  <span className="sld-button sld-button-primary w-fit">
-                    View the full case study
-                    <span aria-hidden="true">→</span>
-                  </span>
+                <div>
+                  <dt>Elsewhere</dt>
+                  <dd>
+                    <a href={siteConfig.social.linkedin} className="link" rel="noopener">LinkedIn</a>
+                    {", "}
+                    <Link href="/contact" className="link">the contact page</Link>
+                  </dd>
                 </div>
-              </Link>
-            </article>
-          </div>
-        </section>
-
-        <section className="sld-section bg-white">
-          <div className="sld-container">
-            <SectionHeading
-              number="002"
-              label="How we think"
-              title={
-                <>
-                  The medium changes.
-                  <br />
-                  The thinking does not.
-                </>
-              }
-            />
-
-            <div className="mt-20">
-              {principles.map((principle) => (
-                <article
-                  key={principle.number}
-                  className="grid gap-4 border-t border-black/15 py-7 sm:grid-cols-[5rem_1fr] sm:items-baseline"
-                >
-                  <p className="sld-label text-[#316bff]">
-                    {principle.number}
-                  </p>
-
-                  <p className="text-2xl font-light tracking-[-0.035em] sm:text-4xl">
-                    <span className="font-medium">{principle.title}</span>{" "}
-                    {principle.text}
-                  </p>
-                </article>
-              ))}
+              </dl>
             </div>
+            <StartProject />
           </div>
         </section>
 
-        <section className="sld-section border-y border-black/10 bg-[#f7f7f5]">
-          <div className="sld-container">
-            <SectionHeading
-              number="002.5"
-              label="What we make"
-              title={
-                <>
-                  Different formats.
-                  <br />
-                  One standard.
-                </>
-              }
-              text="Film, animation and AI-assisted production. The medium changes depending on the idea. The bar does not."
-            />
 
-            <div className="mt-20 grid border-t border-black/15 md:grid-cols-2">
-              {formats.map((format, index) => (
-                <article
-                  key={format.title}
-                  className={`border-b border-black/15 py-8 md:min-h-64 md:p-9 ${
-                    index % 2 === 0 ? "md:border-r" : ""
-                  }`}
-                >
-                  <p className="sld-label text-[#316bff]">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-8 text-2xl font-medium tracking-[-0.035em] sm:text-3xl">
-                    {format.title}
-                  </h3>
-                  <p className="mt-5 max-w-xl leading-7 text-black/55">
-                    {format.text}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-12 flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-lg font-light tracking-[-0.02em] text-black/65">
-                Not sure which of these fits? Neither do most people, until we
-                talk.
-              </p>
-              <Link
-                href="/contact"
-                className="sld-button sld-button-primary w-fit"
-              >
-                Start a conversation
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container">
-            <div>
-              <SectionHeading
-                number="003"
-                label="Selected work"
-                title={
-                  <>
-                    Work that refuses
-                    <br />
-                    to disappear quietly.
-                  </>
-                }
-                text="Film, animation, AI-assisted production and learning built around the idea, not the format."
-              />
-
-            </div>
-
-            <FeaturedWork excludeSlugs={["save-squad"]} />
-          </div>
-        </section>
-
-        <section className="border-y border-black/10 bg-[#fff5dc] py-16 sm:py-20 lg:py-24">
-          <div className="sld-container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div>
-              <p className="sld-label text-[#316bff]">A little more adventure</p>
-              <h2 className="mt-6 max-w-2xl text-4xl font-light leading-[1.02] tracking-[-0.055em] sm:text-6xl">
-                Big adventures for little minds
-                <span className="text-[#316bff]">.</span>
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-8 text-black/60 sm:text-lg">
-                Meet StoryLabDigital Kids: printable animal activity books
-                made for curious young explorers and the grown-ups who join
-                them. Colour, trace, discover and play with Little Wild
-                Explorers.
-              </p>
-              <Link
-                href="/kids"
-                className="sld-button sld-button-primary mt-8 w-fit"
-              >
-                Explore StoryLabDigital Kids
-              </Link>
-            </div>
-
-            <Link
-              href="/kids"
-              aria-label="Explore StoryLabDigital Kids and Little Wild Explorers"
-              className="group overflow-hidden border border-black/10 bg-white shadow-[0_18px_60px_rgba(54,46,20,0.12)]"
-            >
-              <div className="relative aspect-square overflow-hidden bg-[#fff5dc]">
-                <Image
-                  src="/kids/jungle-activities.webp"
-                  alt="StoryLabDigital Kids animal activity pages, with colouring and tracing activities"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 52vw"
-                  className="object-contain"
-                />
-              </div>
-            </Link>
-          </div>
-        </section>
-
-        <section className="sld-section bg-[#0b0f17] text-white">
-          <div className="sld-container">
-            <SectionHeading
-              number="004"
-              label="Questions we ask"
-              theme="dark"
-              title={
-                <>
-                  Great work starts
-                  <br />
-                  with better questions
-                  <span className="text-[#316bff]">.</span>
-                </>
-              }
-            />
-
-            <div className="mt-20">
-              {questions.map((question) => (
-                <article
-                  key={question.expected}
-                  className="grid gap-5 border-t border-white/15 py-8 md:grid-cols-2"
-                >
-                  <p className="text-white/35">
-                    Instead of: {question.expected}
-                  </p>
-
-                  <p className="text-2xl font-light tracking-[-0.035em] sm:text-3xl">
-                    We ask: {question.better}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container">
-            <SectionHeading
-              number="005"
-              label="Proof"
-              title={
-                <>
-                  Trusted to think.
-                  <br />
-                  Trusted to deliver.
-                </>
-              }
-            />
-
-            <ClientLogoGrid className="mt-16" />
-
-            <div className="mt-16 grid gap-8 border-t border-black/15 pt-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-              <p className="sld-label text-[#316bff]">
-                The person behind the work
-              </p>
-              <div>
-                <h3 className="text-3xl font-light tracking-[-0.04em] sm:text-5xl">
-                  Led by Chris<span className="text-[#316bff]">.</span>
-                </h3>
-                <p className="mt-6 max-w-3xl text-base leading-8 text-black/58 sm:text-lg">
-                  StoryLabDigital combines more than 25 years of experience
-                  across business, technology, operations and digital delivery
-                  with hands-on creative production. Clients work directly with
-                  the person shaping the idea and steering the delivery.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="sld-section border-y border-black/10 bg-white">
-          <div className="sld-container">
-            <FieldNotesFeature />
-          </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container">
-            <SectionHeading
-              number="007"
-              label="Client voices"
-              title={
-                <>
-                  Better than another
-                  <br />
-                  “great service” badge.
-                </>
-              }
-            />
-
-            <Testimonials className="mt-16" />
-          </div>
-        </section>
-
-        <section className="bg-[#316bff] py-20 text-white sm:py-24">
-          <div className="sld-container">
-            <p className="sld-label text-white/65">The SLD Lab</p>
-
-            <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <h2 className="sld-heading-one max-w-5xl">
-                  You bring the strange idea.
-                  <br />
-                  We build the thing.
-                </h2>
-                <p className="mt-7 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
-                  On-demand images, short video, voice-over and avatars, no
-                  retainer required.
-                </p>
-              </div>
-
-              <Link
-                href="/the-lab"
-                className="sld-button sld-button-outline-light w-fit"
-              >
-                Enter The Lab
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="sld-section">
-          <div className="sld-container grid gap-14 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <p className="sld-label text-[#316bff]">Start here</p>
-
-              <h2 className="sld-heading-one mt-8 max-w-5xl">
-                Let&apos;s build something worth remembering
-                <span className="text-[#316bff]">.</span>
-              </h2>
-
-              <p className="sld-body-large mt-7 max-w-2xl text-black/58">
-                Bring the problem, the half formed thought or the idea that has
-                been sitting in your head longer than it should.
-              </p>
-            </div>
-
-            <Link
-              href="/contact"
-              className="sld-button sld-button-primary w-fit"
-            >
-              Start a conversation
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+    </SiteShell>
   );
 }
