@@ -4,13 +4,11 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 import "../../site.css";
+import Reveal from "./Reveal";
 
 const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces", display: "swap" });
 const body = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bricolage", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
-
-const revealScript =
-  "(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});})();";
 
 type Current = "home" | "services" | "work" | "kids" | "notebook" | "lab";
 
@@ -19,7 +17,6 @@ export default function SiteShell({ children, current = "home" }: { children: Re
 
   return (
     <div className={`hm ${display.variable} ${body.variable} ${hand.variable}`}>
-      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
 
       <header className="nav">
         <nav className="nav__pill" aria-label="Main">
@@ -74,7 +71,7 @@ export default function SiteShell({ children, current = "home" }: { children: Re
         </div>
       </footer>
 
-      <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+      <Reveal />
     </div>
   );
 }
