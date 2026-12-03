@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 
 export const shareImage = {
-  url: "/og/storylabdigital-share.jpg",
-  width: 1200,
-  height: 630,
+  url: "/og/storylabdigital-share-hd.jpg",
+  width: 2400,
+  height: 1260,
   alt: "StoryLabDigital: animated films and learning people remember. Quill, Employee #1, with a film still and a sticky note.",
 };
 
 export const kidsShareImage = {
-  url: "/og/storylabdigital-kids-share.jpg",
-  width: 1200,
-  height: 630,
+  url: "/og/storylabdigital-kids-share-hd.jpg",
+  width: 2400,
+  height: 1260,
   alt: "StoryLabDigital Kids: big adventures for little minds. Little Wild Explorers printable animal books, ages 3 to 6.",
 };
 
 export const saveSquadShareImage = {
-  url: "/og/save-squad-share.jpg",
-  width: 1200,
-  height: 630,
+  url: "/og/save-squad-share-hd.jpg",
+  width: 1800,
+  height: 945,
   alt: "Save Squad: an animated learning series for Alexforbes, by StoryLabDigital.",
 };
 
