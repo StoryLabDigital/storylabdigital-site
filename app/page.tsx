@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import { clients, siteConfig, testimonials } from "@/data/site";
@@ -11,14 +12,9 @@ import SiteShell from "./components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: "Animated films and learning people remember",
-  description:
-    "StoryLabDigital is a Cape Town creative studio making brand films, animated learning series, explainers and digital academies. The specialist creative studio of 40 Plus Consulting.",
+  description: "StoryLabDigital is a Cape Town creative studio making brand films, animated learning series, explainers and digital academies. The specialist creative studio of 40 Plus Consulting.",
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "StoryLabDigital | Animated films and learning people remember",
-    description: "Brand films, animated learning, explainers and digital academies, made in Cape Town.",
-    url: "/",
-  },
+  ...share({ title: "StoryLabDigital | Animated films and learning people remember", description: "Brand films, explainers and digital academies, made in Cape Town.", path: "/" }),
 };
 
 const films = [

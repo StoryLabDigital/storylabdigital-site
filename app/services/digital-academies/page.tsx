@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import StartProject from "../../components/home/StartProject";
@@ -6,14 +7,9 @@ import SiteShell from "../../components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: "Digital Academies",
-  description:
-    "StoryLabDigital turns your training into a branded online academy, with the courses and learning films to fill it. Case study: ICTS Academy.",
+  description: "StoryLabDigital builds branded online academies, for an industry or for your own team, with the courses and learning films to fill them. Case study: ICTS Academy.",
   alternates: { canonical: "/services/digital-academies" },
-  openGraph: {
-    title: "Digital Academies | StoryLabDigital",
-    description: "Your training, as a branded online academy people come back to.",
-    url: "/services/digital-academies",
-  },
+  ...share({ title: "Digital Academies | StoryLabDigital", description: "Your training, as a branded online academy people use. Built from scratch for ICTS Academy.", path: "/services/digital-academies" }),
 };
 
 const courses = [

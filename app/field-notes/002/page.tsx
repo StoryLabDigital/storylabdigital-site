@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import SiteShell from "../../components/site/SiteShell";
@@ -7,24 +8,10 @@ const pdfUrl =
   "/field-notes/notebook-002-how-to-turn-an-idea-into-something-real.pdf";
 
 export const metadata: Metadata = {
-  title:
-    "How to Turn an Idea Into Something Real | Field Notes 002 | StoryLabDigital",
-  description:
-    "A field guide about the distance between thinking and making — and how to cross it.",
-  openGraph: {
-    title: "How to Turn an Idea Into Something Real",
-    description:
-      "Field Notes 002, collected by Quill at StoryLabDigital.",
-    type: "article",
-    images: [
-      {
-        url: "/field-notes/notebook-002-cover.jpg",
-        width: 1200,
-        height: 1600,
-        alt: "How to Turn an Idea Into Something Real",
-      },
-    ],
-  },
+  title: "How to Turn an Idea Into Something Real | Field Notes 002",
+  description: "A field guide about the distance between thinking and making, and how to cross it.",
+  alternates: { canonical: "/field-notes/002" },
+  ...share({ title: "How to Turn an Idea Into Something Real | Field Notes 002", description: "A field guide about the distance between thinking and making, collected by Quill at StoryLabDigital.", path: "/field-notes/002", type: "article" }),
 };
 
 const stages = ["Spark", "Question", "Story", "Sketch", "Prototype", "Test", "Refine", "Launch"];

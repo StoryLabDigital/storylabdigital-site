@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/data/share";
 import Link from "next/link";
 
 import { workItems } from "@/data/work";
@@ -8,16 +9,9 @@ import WorkGallery from "../components/WorkGallery";
 
 export const metadata: Metadata = {
   title: "Work",
-  description:
-    "Selected StoryLabDigital work across film, animation, AI-assisted production, learning and digital storytelling.",
-  alternates: {
-    canonical: "/work",
-  },
-  openGraph: {
-    title: "Work | StoryLabDigital",
-    description: "Work built around ideas worth remembering.",
-    url: "/work",
-  },
+  description: "Selected StoryLabDigital work: campaigns, explainers, animated learning series and corporate films.",
+  alternates: { canonical: "/work" },
+  ...share({ title: "Work | StoryLabDigital", description: "Campaigns, explainers, learning series and corporate films from a Cape Town studio.", path: "/work" }),
 };
 
 export default function WorkPage() {

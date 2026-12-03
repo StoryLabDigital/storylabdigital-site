@@ -1,22 +1,14 @@
 import type { Metadata } from "next";
+import { kidsShareImage, share } from "@/data/share";
 
 import SiteShell from "@/app/components/site/SiteShell";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "StoryLabDigital Kids | Little Wild Explorers",
-  description:
-    "Explore printable animal activity books for curious kids: colour, trace, discover and play with StoryLabDigital Kids and Little Wild Explorers.",
-  alternates: {
-    canonical: "/kids",
-  },
-  openGraph: {
-    title: "StoryLabDigital Kids | Big adventures for little minds",
-    description:
-      "Printable animal activity books made for curious young explorers and the grown-ups who join them.",
-    url: "/kids",
-    images: ["/kids/safari-adventures.webp"],
-  },
+  title: { absolute: "StoryLabDigital Kids | Little Wild Explorers" },
+  description: "Printable animal activity books for ages 3 to 6: colour, trace, discover and play with StoryLabDigital Kids and Little Wild Explorers.",
+  alternates: { canonical: "/kids" },
+  ...share({ title: "StoryLabDigital Kids | Big adventures for little minds", description: "Little Wild Explorers: printable animal books for home and the classroom, ages 3 to 6.", path: "/kids", image: kidsShareImage }),
 };
 
 const books = [
