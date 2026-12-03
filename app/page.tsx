@@ -250,7 +250,11 @@ export default function HomePage() {
                 </div>
                 <div>
                   <dt>Who you&apos;ll work with</dt>
-                  <dd>Chris Combrinck, who brings more than 25 years across business, technology, operations and digital delivery.</dd>
+                  <dd>Chris and Quill, from the first question to the final frame.</dd>
+                </div>
+                <div>
+                  <dt>How we work</dt>
+                  <dd>We start by asking what people should remember. Then we plan it, price it and make it with you.</dd>
                 </div>
                 <div>
                   <dt>Studio</dt>
