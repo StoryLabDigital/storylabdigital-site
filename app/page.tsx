@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Hedvig_Letters_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Fraunces } from "next/font/google";
 import Link from "next/link";
 
 import { clients, siteConfig, testimonials } from "@/data/site";
@@ -9,8 +9,9 @@ import StartProject from "./components/home/StartProject";
 import WorkIndex from "./components/home/WorkIndex";
 import "./home.css";
 
-const display = Hedvig_Letters_Serif({ subsets: ["latin"], weight: "400", variable: "--font-hedvig", display: "swap" });
-const body = Geist({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist", display: "swap" });
+const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces", display: "swap" });
+const body = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bricolage", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Animated films and learning people remember",
@@ -35,12 +36,18 @@ const films = [
 
 export default function HomePage() {
   return (
-    <div className={`hm ${display.variable} ${body.variable}`}>
+    <div className={`hm ${display.variable} ${body.variable} ${hand.variable}`}>
       <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       <header className="nav">
         <nav className="nav__pill" aria-label="Main">
-          <Link href="/" className="wordmark" aria-label="StoryLabDigital home">
-            StoryLabDigital
+          <Link href="/" className="brand" aria-label="StoryLabDigital home">
+            <span className="brand__quill">
+              <img src="/quill/quill-coffee.webp" alt="" width={800} height={1200} />
+            </span>
+            <span>
+              <span className="wordmark">StoryLabDigital</span>
+              <span className="brand__tag">Quill&apos;s at his desk</span>
+            </span>
           </Link>
           <ul className="nav__links">
             <li><a href="#services">Services</a></li>
@@ -49,7 +56,7 @@ export default function HomePage() {
             <li><Link href="/field-notes">Quill&apos;s Notebook</Link></li>
             <li><Link href="/the-lab">The Lab</Link></li>
           </ul>
-          <a href="#start" className="btn btn--primary">
+          <a href="#start" className="btn btn--note">
             Start a project
           </a>
         </nav>
@@ -64,8 +71,8 @@ export default function HomePage() {
               <h1 id="hero-title">Animated films and learning people remember</h1>
               <p className="lead">A Cape Town studio for brand films, explainers and digital academies.</p>
               <div className="hero__actions">
-                <a href="#start" className="btn btn--primary">Start a project</a>
-                <a href="#work" className="btn btn--on-dark">See the work</a>
+                <a href="#start" className="btn btn--note">Start a project</a>
+                <a href="#work" className="btn btn--ticket">See the work</a>
               </div>
             </div>
             <div className="hero__quill">
@@ -79,7 +86,10 @@ export default function HomePage() {
           <div className="container">
             <div className="head">
               <h2 id="services-title">Three ways to work together</h2>
-              <p className="lead">Every project starts with a conversation, then a plan and a price built around it.</p>
+              <div className="head__side">
+                <p className="lead">Every project starts with a conversation, then a plan and a price built around it.</p>
+                <p className="scribble">Not sure which? Ask. I&apos;ll fetch Chris.</p>
+              </div>
             </div>
             <ul className="offers">
               <li className="offer" data-reveal style={{ ["--i" as string]: 0 }}>
@@ -116,7 +126,10 @@ export default function HomePage() {
           <div className="container">
             <div className="head">
               <h2 id="work-title">The work, film by film</h2>
-              <p className="lead">Learning series, explainers and campaigns for teams across South Africa.</p>
+              <div className="head__side">
+                <p className="lead">Learning series, explainers and campaigns for teams across South Africa.</p>
+                <p className="scribble">Point at a title. I&apos;ll roll the film.</p>
+              </div>
             </div>
             <WorkIndex films={films} />
           </div>
@@ -151,7 +164,10 @@ export default function HomePage() {
           <div className="container">
             <div className="head">
               <h2 id="case-title">Ten stories, one learning world</h2>
-              <p className="lead">Save Squad makes financial lessons easier to understand and harder to forget.</p>
+              <div className="head__side">
+                <p className="lead">Save Squad makes financial lessons easier to understand and harder to forget.</p>
+                <p className="scribble">My favourite. Don&apos;t tell the others.</p>
+              </div>
             </div>
             <div className="case">
               <Link href="/work/save-squad" className="case__lead crop" data-slot="case-lead" data-alt="Save Squad key art" data-kind="product" aria-label="Open the Save Squad case study">
@@ -229,7 +245,7 @@ export default function HomePage() {
                 <span>Quill&apos;s tip: start with the Starter Collection and get all three books together.</span>
               </p>
               <div className="kids__actions">
-                <a href={siteConfig.kids.etsy} className="btn" rel="noopener">Visit the Kids shop</a>
+                <a href={siteConfig.kids.etsy} className="btn btn--ticket" rel="noopener">Visit the Kids shop</a>
                 <Link href="/kids" className="link" style={{ alignSelf: "center" }}>More about the books</Link>
               </div>
             </div>
@@ -242,6 +258,7 @@ export default function HomePage() {
               <div>
                 <h2 id="start-title">Start a project</h2>
                 <p className="lead" style={{ marginTop: "var(--space-lg)" }}>Send a short brief, or ask for a meet and greet first.</p>
+                <p className="scribble" style={{ marginTop: "var(--space-lg)" }}>I&apos;ll put the kettle on.</p>
               </div>
               <dl>
                 <div>
@@ -275,15 +292,14 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="mast proof">
+      <footer className="mast">
         <div className="container">
-          <p className="mast__word" aria-hidden="true">StoryLabDigital</p>
+          <p className="mast__sign">That&apos;s a wrap. See you in the next frame.</p>
+          <div className="mast__stage">
+            <p className="mast__word">StoryLabDigital</p>
+            <img className="mast__quill" src="/quill/quill-field-notes.webp" alt="Quill, notebook in hand, signing off" width={1024} height={1536} loading="lazy" />
+          </div>
           <div className="mast__grid">
-            <p className="mast__legal">
-              The specialist creative studio of{" "}
-              <a href="https://www.40plus.co.za" className="link" rel="noopener">40 Plus Consulting</a>.
-              {" "}&copy; {new Date().getFullYear()} StoryLabDigital, Cape Town.
-            </p>
             <ul className="mast__links">
               <li><Link href="/work">Work</Link></li>
               <li><Link href="/the-lab">The Lab</Link></li>
@@ -292,6 +308,11 @@ export default function HomePage() {
               <li><Link href="/contact">Contact</Link></li>
               <li><a href={siteConfig.kids.instagram} rel="noopener">Kids on Instagram</a></li>
             </ul>
+            <p className="mast__legal">
+              The specialist creative studio of{" "}
+              <a href="https://www.40plus.co.za" className="link" rel="noopener">40 Plus Consulting</a>.
+              {" "}&copy; {new Date().getFullYear()} StoryLabDigital, Cape Town.
+            </p>
           </div>
         </div>
       </footer>

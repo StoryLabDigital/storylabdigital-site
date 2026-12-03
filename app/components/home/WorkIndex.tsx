@@ -44,8 +44,10 @@ export default function WorkIndex({ films }: { films: Film[] }) {
       </div>
 
       <figure className="preview" style={{ margin: 0 }}>
-        <div className="preview__frame crop" data-slot="work-preview" data-alt="A still from the film in focus" data-kind="product">
+        <div className="filmstrip">
+        <div className="preview__frame" data-slot="work-preview" data-alt="A still from the film in focus" data-kind="product">
           <img key={film.poster} src={film.poster} alt={`A still from ${film.title} for ${film.client}`} loading="lazy" width={2932} height={1560} />
+        </div>
         </div>
         <figcaption className="preview__cap">
           <span>{film.title}</span>

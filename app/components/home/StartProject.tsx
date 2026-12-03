@@ -4,6 +4,14 @@ import { useState } from "react";
 
 const FORMSPREE_ID = "xzdwlaby";
 
+function CoffeeCup() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 2v2" /><path d="M14 2v2" /><path d="M6 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+    </svg>
+  );
+}
+
 type Mode = "brief" | "meet";
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -70,6 +78,7 @@ export default function StartProject() {
           Send a brief
         </button>
         <button type="button" role="tab" id="tab-meet" aria-controls="panel-meet" aria-selected={mode === "meet"} tabIndex={mode === "meet" ? 0 : -1} onClick={() => select("meet")}>
+          <CoffeeCup />
           Rather talk it through?
         </button>
       </div>
@@ -102,7 +111,7 @@ export default function StartProject() {
             <textarea id="b-message" name="message" required />
           </div>
           <div className="form__foot">
-            <button type="submit" className="btn btn--primary" disabled={status === "sending"} aria-busy={status === "sending"}>
+            <button type="submit" className="btn btn--note" disabled={status === "sending"} aria-busy={status === "sending"}>
               Send the brief
             </button>
             <p className="form__status" role="status" data-state={status}>
@@ -139,7 +148,8 @@ export default function StartProject() {
             <textarea id="m-note" name="message" />
           </div>
           <div className="form__foot">
-            <button type="submit" className="btn btn--primary" disabled={status === "sending"} aria-busy={status === "sending"}>
+            <button type="submit" className="btn btn--note" disabled={status === "sending"} aria-busy={status === "sending"}>
+              <CoffeeCup />
               Ask for a meet and greet
             </button>
             <p className="form__status" role="status" data-state={status}>

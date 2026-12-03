@@ -26,7 +26,7 @@ export function QuillNote() {
   }, []);
 
   return (
-    <p className="note crop" aria-live="off">
+    <p className="note" aria-live="off">
       {line}
       <span className="note__who">
         <strong>Quill</strong>, Employee #1

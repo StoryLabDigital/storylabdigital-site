@@ -1,8 +1,9 @@
-/* Hallmark · shape: Index of work (draw 47e9b2, Catalogue swapped: a studio's work has a lead, not equal SKUs) · genre: editorial · theme: Studio (deal 2/3, seed independent-creative-studio-making-f395·ee4314a4·2026-12-03·r0, accent: brand blue #316bff kept) · redesign: full
+/* Hallmark · shape: Index of work (draw 47e9b2, Catalogue swapped: a studio's work has a lead, not equal SKUs) · genre: editorial · theme: Studio (deal 2/3, seed independent-creative-studio-making-f395·ee4314a4·2026-12-03·r0, accent: brand blue #316bff kept; faces and controls changed by request: Fraunces, Bricolage Grotesque, Caveat for Quill's hand, sticky-note and ticket buttons) · redesign: full
  * hero: Poster · nav: floating pill · footer: mast · imagery: the studio's own films (reel, posters, stills), Quill renders, Kids covers; no library photos · signature: Quill presenting a reel cut from the studio's own films, greeting by Cape Town time
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · draw: 47e9b2 · v2.0.0 */
 /* Hallmark · waive 44c · the hero is Poster: the reel fills the screen behind the text · Quill stands at the reel's right edge as its presenter, not a picture beside the text */
 /* Hallmark · reworded the old homepage's 22 headings to the brief's sections (offers, work, clients, Save Squad, Quill's desk, Kids, start a project) · the owner asked for a complete redesign that names what the studio sells first */
+/* Hallmark · waive 39b · .btn--note is 46px tall, its -1.5deg tilt grows the measured box to 55px · the sticky-note tilt is the owner's requested button shape */
 /* Hallmark · dismissed 28a on WorkIndex · the hero video poster is the LCP, the index preview sits below the fold */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, "films and learning people remember" is a stance, not an argument; kept it plain because the visitor needs the offer named first */
 
@@ -25,6 +26,13 @@
   --color-dot: color-mix(in oklab, var(--color-ink) 20%, transparent);
   --color-mark: color-mix(in oklab, var(--color-ink) 72%, transparent);
   --color-scrim: oklch(16% 0.032 250 / 0.82);
+  --color-note: oklch(93.5% 0.105 98);
+  --color-note-2: oklch(87% 0.12 92);
+  --color-note-ink: oklch(22% 0.03 250);
+  --color-tape: oklch(96% 0.01 215 / 0.62);
+  --color-accent-bright: oklch(74% 0.13 262);
+  --color-dot-dark: color-mix(in oklab, var(--color-on-dark) 16%, transparent);
+  --mask: black;
   --color-on-dark: oklch(97.2% 0.006 215);
   --color-on-dark-2: oklch(86% 0.010 225);
 
@@ -82,11 +90,11 @@ html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); }
 
 /* Base, scoped to the new homepage so the pages not yet redesigned keep their look */
-.hm { --font-display: var(--font-hedvig), "Hedvig Letters Serif", ui-serif, Georgia, serif; --font-body: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.hm { --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif; --font-body: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-hand: var(--font-caveat), "Caveat", "Comic Sans MS", cursive; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .hm ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
 .hm :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .hm a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.hm h1, .hm h2, .hm h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-synthesis: none; font-optical-sizing: auto; letter-spacing: var(--tracking-display); line-height: 1.02; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: var(--color-ink); }
+.hm h1, .hm h2, .hm h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-synthesis: none; font-optical-sizing: auto; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: var(--tracking-display); line-height: 1.02; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: var(--color-ink); }
 .hm h1 { max-width: 16ch; font-size: var(--text-display); }
 .hm h2 { max-width: 22ch; font-size: var(--text-section); }
 .hm h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.005em; }
@@ -315,3 +323,94 @@ html { scrollbar-color: var(--color-muted) var(--color-paper); }
   .js .hm [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hm *, .hm *::before, .hm *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+
+/* ============ v2: Quill's hand, sticky notes, tickets, a dark header and a closing mast ============ */
+
+.hand { font-family: var(--font-hand); font-weight: 500; letter-spacing: 0; }
+
+/* Quill's note in the hero */
+.hm .note { top: 6%; right: 80%; width: 250px; padding: var(--space-lg) var(--space-lg) var(--space-md); background: linear-gradient(176deg, var(--color-note) 0%, var(--color-note) 80%, var(--color-note-2) 100%); color: var(--color-note-ink); font-family: var(--font-hand); font-weight: 500; font-size: 1.5rem; line-height: 1.3; border-radius: 1px 1px 1px 22px / 1px 1px 1px 8px; box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 22px 30px -14px color-mix(in oklab, var(--color-ink) 70%, transparent); transform: rotate(-4deg); }
+.hm .note.crop::before { display: none; }
+.hm .note::after { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; background: var(--color-tape); transform: translateX(-50%) rotate(3deg); }
+.hm .note__who { margin-top: var(--space-sm); font-size: 1.125rem; color: color-mix(in oklab, var(--color-note-ink) 70%, transparent); }
+.hm .note strong { font-weight: 500; }
+
+/* Buttons: a sticky note for the one action, a film ticket for the rest */
+.hm .btn--note { min-height: 46px; padding: 0 var(--space-lg) var(--space-3xs); border: 0; background: linear-gradient(176deg, var(--color-note) 0%, var(--color-note) 70%, var(--color-note-2) 100%); color: var(--color-note-ink); font-family: var(--font-hand); font-weight: 600; font-size: 1.5rem; line-height: 1; border-radius: 1px 1px 1px 14px / 1px 1px 1px 5px; box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 10px 16px -10px color-mix(in oklab, var(--color-ink) 60%, transparent); transform: rotate(-1.5deg); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.hm .btn--note::after { inset: auto 0 0 auto; width: 16px; height: 16px; border: 0; border-radius: 0; background: linear-gradient(315deg, transparent 50%, color-mix(in oklab, var(--color-note-2) 70%, var(--color-ink)) 50%); }
+.hm .btn--note:hover { background: linear-gradient(176deg, var(--color-note) 0%, var(--color-note) 70%, var(--color-note-2) 100%); transform: rotate(0deg) translateY(-2px); box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 14%, transparent), 0 16px 22px -10px color-mix(in oklab, var(--color-ink) 60%, transparent); }
+.hm .btn--note:active { transform: rotate(0deg) translateY(1px); }
+.hm .btn--note:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.hm .hero .btn--note:focus-visible, .hm .nav .btn--note:focus-visible { outline-color: var(--color-note); }
+.hm .btn--note:disabled { transform: none; }
+
+.hm .btn--ticket { min-height: 50px; padding: 0 calc(var(--space-lg) + var(--space-xs)); border: 0; background: var(--color-paper-hi); color: var(--color-ink); border-radius: 3px;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 97%, var(--mask)) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 97%, var(--mask)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, transparent 97%, var(--mask)) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 97%, var(--mask)) right / 51% 100% no-repeat; }
+.hm .btn--ticket::after { inset: 8px auto 8px 18px; width: 0; border: 0; border-left: 1.5px dashed color-mix(in oklab, var(--color-ink) 35%, transparent); border-radius: 0; }
+.hm .btn--ticket:hover { background: var(--color-note); }
+.hm .btn--ticket:active { transform: translateY(1px); }
+.hm .btn--ticket:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.hm .hero .btn--ticket:focus-visible { outline-color: var(--color-on-dark); }
+.hm .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Header: a dark floating bar with Quill at the desk */
+.hm .nav__pill { background: var(--color-ink); background-image: var(--grain); color: var(--color-on-dark); border: 1px solid color-mix(in oklab, var(--color-on-dark) 14%, transparent); border-radius: 999px; padding: var(--space-xs); min-height: 64px; box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-ink) 75%, transparent); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--color-on-dark); }
+.brand__quill { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: var(--color-note); border: 2px solid var(--color-note); flex-shrink: 0; }
+.brand__quill img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 13%; transform: scale(2.4); transform-origin: 54% 13%; }
+.hm .wordmark { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--color-on-dark); }
+.brand__tag { display: block; font-family: var(--font-hand); font-size: 1.0625rem; line-height: 1; color: var(--color-accent-bright); margin-top: var(--space-3xs); }
+.hm .nav__links { gap: var(--space-xl); font-size: var(--text-md); font-weight: 400; }
+.hm .nav__links a { white-space: nowrap; position: relative; color: var(--color-on-dark-2); border: 0; padding: var(--space-xs) 0; transition: color var(--dur-short) var(--ease-out); }
+.hm .nav__links a::after { content: ""; position: absolute; left: -3px; right: -3px; bottom: -4px; height: 9px; background: var(--color-accent-bright);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 20 2, 35 9, 52 5 S 82 2, 98 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 20 2, 35 9, 52 5 S 82 2, 98 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: scaleX(0); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
+.hm .nav__links a:hover { color: var(--color-on-dark); }
+.hm .nav__links a:hover::after, .hm .nav__links a:focus-visible::after { transform: scaleX(1); }
+.hm .nav__links a:focus-visible { outline-color: var(--color-on-dark); }
+.hm .nav .btn--note { min-height: 44px; font-size: 1.375rem; margin-right: var(--space-xs); }
+.hm .nav .brand:focus-visible { outline-color: var(--color-on-dark); border-radius: 999px; }
+@media (max-width: 40rem) { .brand__tag { display: none; } .hm .wordmark { font-size: 1.1875rem; } .brand__quill { width: 38px; height: 38px; } .hm .nav .btn--note { font-size: 1.1875rem; padding: 0 var(--space-md); } }
+
+/* Quill's margin notes */
+.scribble { display: inline-flex; align-items: flex-start; gap: var(--space-xs); font-family: var(--font-hand); font-weight: 500; font-size: 1.5rem; line-height: 1.3; color: var(--color-accent); transform: rotate(-3deg); max-width: 22ch; }
+.scribble::before { content: ""; flex-shrink: 0; width: 34px; height: 30px; margin-top: var(--space-2xs); background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath d='M31 3 C 20 4, 10 10, 6 24 M6 24 L 3 15 M6 24 L 14 20' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath d='M31 3 C 20 4, 10 10, 6 24 M6 24 L 3 15 M6 24 L 14 20' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.head__side { display: grid; gap: var(--space-lg); justify-items: start; }
+
+/* Work preview as a strip of film */
+.hm .preview__frame { box-shadow: none; border-radius: 0; }
+.filmstrip { position: relative; padding: var(--space-lg) 0; background: var(--color-ink); border-radius: 4px; box-shadow: var(--shadow-sheet); }
+.filmstrip::before, .filmstrip::after { content: ""; position: absolute; left: 10px; right: 10px; height: 9px; background: repeating-linear-gradient(90deg, var(--color-paper-3) 0 12px, transparent 12px 26px); border-radius: 2px; opacity: 0.85; }
+.filmstrip::before { top: 7px; } .filmstrip::after { bottom: 7px; }
+.hm .index__title { font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+/* Testimonials: a big opening mark */
+.hm .words blockquote { font-variation-settings: "SOFT" 100, "WONK" 1; }
+.hm .words blockquote::first-letter { color: var(--color-accent); }
+
+/* Kids: Quill's tip on a sticky note */
+.hm .tip { padding: var(--space-md) var(--space-lg); margin-top: var(--space-xs); grid-template-columns: 52px minmax(0, 1fr); background: linear-gradient(176deg, var(--color-note) 0%, var(--color-note) 78%, var(--color-note-2) 100%); color: var(--color-note-ink); font-family: var(--font-hand); font-size: 1.375rem; line-height: 1.3; border-radius: 1px 1px 1px 16px / 1px 1px 1px 6px; box-shadow: 0 12px 20px -12px color-mix(in oklab, var(--color-ink) 55%, transparent); transform: rotate(-1.5deg); max-width: 30rem; }
+.hm .tip img { width: 52px; height: 52px; background: var(--color-paper-hi); }
+
+/* The closing mast: dark, centred, Quill signs off */
+.hm .mast { position: relative; padding-top: var(--section-gap-s); padding-bottom: var(--space-xl); border-top: 0; background-color: var(--color-ink); background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot-dark) 1px, transparent 1.4px); background-size: 160px 160px, 24px 24px; color: var(--color-on-dark); text-align: center; overflow: clip; }
+.mast__sign { font-family: var(--font-hand); font-weight: 500; font-size: clamp(1.5rem, 1vw + 1.1rem, 2.125rem); color: var(--color-note); transform: rotate(-2deg); margin-bottom: var(--space-lg); }
+.mast__stage { position: relative; display: inline-block; max-width: 100%; }
+.hm .mast__word { display: inline-block; margin: 0; color: var(--color-on-dark); font-size: clamp(2.5rem, 10.5vw, 11rem); line-height: 1.1; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.mast__quill { position: absolute; left: 100%; margin-left: var(--space-xs); bottom: 8%; width: clamp(64px, 11vw, 170px); transform: rotate(4deg); filter: drop-shadow(0 16px 20px color-mix(in oklab, var(--color-ink) 70%, transparent)); }
+.hm .mast__grid { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-lg); margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid color-mix(in oklab, var(--color-on-dark) 18%, transparent); }
+.hm .mast__links { justify-self: center; justify-content: center; }
+.hm .mast__links a { color: var(--color-on-dark); }
+.hm .mast__links a:hover { text-decoration-color: var(--color-accent-bright); }
+.hm .mast__links a:focus-visible, .hm .mast a:focus-visible { outline-color: var(--color-on-dark); }
+.hm .mast__legal { color: var(--color-on-dark-2); max-width: none; }
+.hm .mast .link { text-decoration-color: color-mix(in oklab, var(--color-on-dark) 35%, transparent); }
+@media (max-width: 40rem) { .mast__quill { left: auto; right: 0; margin-left: 0; bottom: 92%; } }
+.hm .seg button { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.hm .seg svg { width: 18px; height: 18px; flex-shrink: 0; }
+@media (max-width: 80rem) { .hm .nav__links { gap: var(--space-lg); font-size: var(--text-sm); } .brand__tag { display: none; } }
