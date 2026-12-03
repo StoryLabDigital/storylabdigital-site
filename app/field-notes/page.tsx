@@ -68,11 +68,13 @@ export default function FieldNotesPage() {
               </a>
             </li>
             <li className="notebook notebook--soon">
-              <span className="notebook__cover notebook__cover--blank" aria-hidden="true">003</span>
+              <span className="notebook__cover">
+                <img src="/field-notes/notebook-003-coming-soon.webp" alt="Notebook 003 cover with coffee rings and a sticky note from Quill: Coming soon! I spilled coffee on the first draft. Rewriting it now." width={1050} height={1485} loading="lazy" />
+              </span>
               <span className="notebook__body">
                 <span className="books3__tag">Notebook 003, coming soon</span>
                 <span className="notebook__title">Where Ideas Actually Die</span>
-                <span className="notebook__text">Currently being collected from Quill&apos;s desk.</span>
+                <span className="notebook__text">Currently being collected from Quill&apos;s desk, and dried off.</span>
               </span>
             </li>
           </ul>
