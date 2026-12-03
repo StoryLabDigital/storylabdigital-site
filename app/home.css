@@ -410,7 +410,8 @@ html { scrollbar-color: var(--color-muted) var(--color-paper); }
 .hm .mast__links a:focus-visible, .hm .mast a:focus-visible { outline-color: var(--color-on-dark); }
 .hm .mast__legal { color: var(--color-on-dark-2); max-width: none; }
 .hm .mast .link { text-decoration-color: color-mix(in oklab, var(--color-on-dark) 35%, transparent); }
-@media (max-width: 40rem) { .mast__quill { left: auto; right: 0; margin-left: 0; bottom: 92%; } }
+@media (max-width: 40rem) { .hm .mast__quill { display: none; } }
 .hm .seg button { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .hm .seg svg { width: 18px; height: 18px; flex-shrink: 0; }
 @media (max-width: 80rem) { .hm .nav__links { gap: var(--space-lg); font-size: var(--text-sm); } .brand__tag { display: none; } }
+@media (max-width: 40rem) { .hm .note { left: calc(100% + var(--space-xs)); right: auto; top: -6%; bottom: auto; width: 168px; padding: var(--space-md); font-size: 1.25rem; z-index: 3; transform: rotate(-3deg); } .hm .note__who { font-size: 1rem; } }
