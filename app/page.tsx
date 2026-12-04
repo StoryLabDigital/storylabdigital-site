@@ -117,7 +117,7 @@ export default function HomePage() {
             </ul>
             <QuillBoard
               title="Nice things people said"
-              aside="Reading these again. Purely for morale."
+              aside="I clap every time I read these."
               comments={testimonials.map((t) => ({ quote: t.quote, name: t.name, role: `${t.role} at ${t.company}` }))}
             />
           </div>

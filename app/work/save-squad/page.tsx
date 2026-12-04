@@ -118,7 +118,7 @@ export default function SaveSquadCaseStudyPage() {
           <div className="container">
             <QuillBoard
               single
-              quill="coffee"
+              quill="celebrating"
               title="What Alexforbes said"
               aside="This one is going on the fridge."
               comments={[{ quote: saveSquadTestimonial.quote, name: saveSquadTestimonial.name, role: saveSquadTestimonial.role }]}
