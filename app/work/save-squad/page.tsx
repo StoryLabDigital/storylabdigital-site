@@ -3,6 +3,7 @@ import { saveSquadShareImage, share } from "@/data/share";
 import Link from "next/link";
 
 import SaveSquadEpisodeGallery from "../../components/SaveSquadEpisodeGallery";
+import QuillBoard from "../../components/site/QuillBoard";
 import SiteShell from "../../components/site/SiteShell";
 
 import {
@@ -115,12 +116,13 @@ export default function SaveSquadCaseStudyPage() {
       {saveSquadTestimonial ? (
         <section className="section--quote band" aria-label="What Alexforbes said">
           <div className="container">
-            <figure className="statement statement--long">
-              <blockquote>&ldquo;{saveSquadTestimonial.quote}&rdquo;</blockquote>
-              <figcaption>
-                <strong>{saveSquadTestimonial.name}</strong>, {saveSquadTestimonial.role}
-              </figcaption>
-            </figure>
+            <QuillBoard
+              single
+              quill="coffee"
+              title="What Alexforbes said"
+              aside="This one is going on the fridge."
+              comments={[{ quote: saveSquadTestimonial.quote, name: saveSquadTestimonial.name, role: saveSquadTestimonial.role }]}
+            />
           </div>
         </section>
       ) : null}

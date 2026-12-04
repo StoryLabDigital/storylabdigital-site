@@ -90,8 +90,14 @@ export function ReelVideo() {
           <source src="/home/studio-reel.mp4" type="video/mp4" />
         </video>
       </div>
-      <button type="button" className="hero__pause" onClick={toggle} aria-pressed={!playing}>
-        {playing ? "Pause the reel" : "Play the reel"}
+      <button
+        type="button"
+        className="hero__pause"
+        onClick={toggle}
+        aria-label={playing ? "Pause the reel" : "Play the reel"}
+        title={playing ? "Pause the reel" : "Play the reel"}
+      >
+        <span className={playing ? "hero__pause__icon hero__pause__icon--pause" : "hero__pause__icon hero__pause__icon--play"} aria-hidden="true" />
       </button>
     </>
   );
