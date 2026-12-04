@@ -7,6 +7,7 @@ import { clients, siteConfig, testimonials } from "@/data/site";
 import { QuillNote, ReelVideo } from "./components/home/HeroReel";
 import StartProject from "./components/home/StartProject";
 import WorkIndex from "./components/home/WorkIndex";
+import QuillBoard from "./components/site/QuillBoard";
 import SiteShell from "./components/site/SiteShell";
 
 
@@ -114,16 +115,11 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="words">
-              {testimonials.map((t) => (
-                <figure key={t.name}>
-                  <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                  <figcaption>
-                    <strong>{t.name}</strong>, {t.role} at {t.company}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <QuillBoard
+              title="Nice things people said"
+              aside="Reading these again. Purely for morale."
+              comments={testimonials.map((t) => ({ quote: t.quote, name: t.name, role: `${t.role} at ${t.company}` }))}
+            />
           </div>
         </section>
 
