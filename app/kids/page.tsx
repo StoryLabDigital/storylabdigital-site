@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { kidsShareImage, share } from "@/data/share";
 
+import LookInside from "@/app/components/site/LookInside";
 import SiteShell from "@/app/components/site/SiteShell";
 import { siteConfig } from "@/data/site";
 
@@ -108,7 +109,19 @@ export default function KidsPage() {
           </div>
         </section>
 
-        <section className="section band" aria-labelledby="inside-title">
+        <section className="section band" aria-labelledby="look-title">
+          <div className="container">
+            <div className="head">
+              <h2 id="look-title">Have a look inside</h2>
+              <div className="head__side">
+                <p className="lead">Four real pages from Book 1, On the Farm. The other two books work the same way.</p>
+              </div>
+            </div>
+            <LookInside href={siteConfig.kids.onTheFarm} />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="inside-title">
           <div className="container kids kids--flip">
             <div className="kids__text">
               <h2 id="inside-title">What&apos;s inside</h2>
