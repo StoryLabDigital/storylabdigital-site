@@ -168,11 +168,11 @@ export default function HomePage() {
               </div>
               <ul className="issues">
                 <li>
-                  <a href="/field-notes/StoryLabDigital_FieldNotes_Issue001_Interactive.pdf">
-                    <img src="/field-notes/field-notes-issue-001-cover.jpg" alt="" loading="lazy" width={72} height={96} />
-                    <span className="issues__title">Field Notes, Issue 001</span>
-                    <span className="issues__kind">PDF</span>
-                  </a>
+                  <Link href="/field-notes/003">
+                    <img src="/field-notes/notebook-003-cover.jpg" alt="" loading="lazy" width={72} height={96} />
+                    <span className="issues__title">Where ideas actually die</span>
+                    <span className="issues__kind">Notebook 003</span>
+                  </Link>
                 </li>
                 <li>
                   <Link href="/field-notes/002">
@@ -180,6 +180,13 @@ export default function HomePage() {
                     <span className="issues__title">How to turn an idea into something real</span>
                     <span className="issues__kind">Notebook 002</span>
                   </Link>
+                </li>
+                <li>
+                  <a href="/field-notes/StoryLabDigital_FieldNotes_Issue001_Interactive.pdf">
+                    <img src="/field-notes/field-notes-issue-001-cover.jpg" alt="" loading="lazy" width={72} height={96} />
+                    <span className="issues__title">Field Notes, Issue 001</span>
+                    <span className="issues__kind">PDF</span>
+                  </a>
                 </li>
               </ul>
               <p>
