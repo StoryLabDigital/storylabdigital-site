@@ -21,6 +21,8 @@ export const siteConfig = {
   kids: {
     etsy: "https://www.etsy.com/shop/StoryLabDigitalKids",
     onTheFarm: "https://www.etsy.com/listing/4628960101/farm-animals-colouring-activity-book-for",
+    intoTheWild: "https://www.etsy.com/listing/4629053376/wild-animals-coloring-activity-book-for",
+    africa: "https://www.etsy.com/listing/4630380081/african-animals-coloring-and-activity",
     instagram: "https://www.instagram.com/storylabdigital_kids/",
   },
 
