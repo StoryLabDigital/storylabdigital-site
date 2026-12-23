@@ -111,13 +111,7 @@ export default function KidsPage() {
 
         <section className="section band" aria-labelledby="look-title">
           <div className="container">
-            <div className="head">
-              <h2 id="look-title">Have a look inside</h2>
-              <div className="head__side">
-                <p className="lead">Four real pages from Book 1, On the Farm. The other two books work the same way.</p>
-              </div>
-            </div>
-            <LookInside href={siteConfig.kids.onTheFarm} />
+            <LookInside />
           </div>
         </section>
 
