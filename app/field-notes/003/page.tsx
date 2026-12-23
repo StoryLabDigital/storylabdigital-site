@@ -76,7 +76,7 @@ export default function FieldNotes003Page() {
             <ul>
               <li>Day one: one book. No sales. No reviews.</li>
               <li>Day three: three books and a bundle.</li>
-              <li>Day seven: the first sale, and the first five-star review.</li>
+              <li>First week: the first sale, and the first five-star review.</li>
               <li>Today: still small. Still open.</li>
             </ul>
             <p className="tip" style={{ marginTop: "var(--space-xl)" }}>
